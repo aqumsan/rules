@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="استعرض الدورات التدريبية المتاحة في معهد لسان الشرق لتعليم اللغة الصينية - HSK، الأعمال، النطق، الثقافة والسياحة." />
+  <title>الدورات التدريبية | معهد لسان الشرق للغة الصينية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #700000;
+      color: #ffffff;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: 'Cairo', sans-serif; border: none; outline: none; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #4a0000; }
+    ::-webkit-scrollbar-thumb { background: #e5c999; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c9a96e; }
+
+    /* ─── Fonts & Gradients ─── */
+    .font-cn { font-family: 'Noto Sans SC', sans-serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #e5c999 0%, #f0dab0 50%, #c9a96e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Layout ─── */
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+
+    /* ─── Background Pattern ─── */
+    .bg-pattern {
+      background-color: #700000;
+      background-image: url('src/imports/3.jpg');
+      background-repeat: repeat;
+      background-size: 350px 350px;
+    }
+
+    /* ─── Card Hover ─── */
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(229,201,153,0.12); }
+
+    /* ─── Progress Bar ─── */
+    .progress-bar { height: 6px; background: rgba(229,201,153,0.15); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #020249, #e5c999); border-radius: 3px; transition: width .6s ease; }
+
+    /* ─── Badge ─── */
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 8px;
+      font-size: 11px; font-weight: 600;
+    }
+
+    /* ─── Direction rules ─── */
+    html[dir="ltr"], body[dir="ltr"] { direction: ltr; text-align: left; }
+    html[dir="rtl"], body[dir="rtl"] { direction: rtl; text-align: right; }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background-color: #700000;
+      background-image: url('src/imports/3.jpg');
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229,201,153,0.2);
+    }
+    .nb-topbar { background: rgba(30,0,0,0.7); border-bottom: 1px solid rgba(229,201,153,0.1); }
+    .nb-topbar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 6px 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: rgba(229,201,153,0.75); gap: 12px;
+    }
+    .nb-topbar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nb-topbar-item { display: flex; align-items: center; gap: 6px; }
+    .nb-topbar-right { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    @media (max-width:640px) { .nb-topbar-right { display: none; } }
+
+    .nb-main {
+      max-width: 1280px; margin: 0 auto; padding: 8px 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nb-logo { display: flex; align-items: center; flex-shrink: 0; background: none; }
+    .nb-logo img { height: 48px; object-fit: contain; filter: brightness(1.05); }
+
+    .nb-links { display: none; align-items: center; gap: 2px; flex: 1; justify-content: center; }
+    @media (min-width:1024px) { .nb-links { display: flex; } }
+
+    .nb-link {
+      padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      color: rgba(255,255,255,0.75); background: transparent; border-bottom: 2px solid transparent;
+      transition: all 0.2s ease; white-space: nowrap; text-decoration: none;
+    }
+    .nb-link:hover, .nb-link.active { color: #e5c999; background: rgba(229,201,153,0.1); border-bottom-color: #e5c999; }
+
+    .nb-controls { display: none; align-items: center; gap: 8px; flex-shrink: 0; }
+    @media (min-width:1024px) { .nb-controls { display: flex; } }
+
+    .nb-lang-wrap { position: relative; }
+    .nb-lang-btn {
+      display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; background: #020249; color: #e5c999; opacity: 0.8; border: none;
+      transition: all 0.2s ease;
+    }
+    .nb-lang-btn:hover { opacity: 1; }
+    .nb-lang-drop {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0; min-width: 130px;
+      border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      background: #4a0000; border: 1px solid rgba(229,201,153,0.3); z-index: 100;
+    }
+    .nb-lang-drop.open { display: block; }
+    .nb-lang-item {
+      width: 100%; padding: 10px 16px; font-size: 13px; text-align: start;
+      display: flex; align-items: center; gap: 8px; background: transparent; color: rgba(255,255,255,0.7);
+      transition: all 0.15s ease;
+    }
+    .nb-lang-item:hover { background: rgba(229,201,153,0.1); color: #e5c999; }
+
+    .btn-login { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; background: #020249; color: #e5c999; opacity: 0.8; border: none; transition: all 0.2s ease; }
+    .btn-login:hover { opacity: 1; }
+    .btn-register { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; background: #020249; color: #e5c999; border: none; transition: all 0.2s ease; }
+    .btn-register:hover { transform: translateY(-1px); }
+
+    .nb-hamburger {
+      display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+      border-radius: 8px; background: none; color: #e5c999; flex-direction: column; gap: 5px; padding: 6px;
+    }
+    @media (min-width:1024px) { .nb-hamburger { display: none; } }
+    .nb-hamburger span { display: block; width: 22px; height: 2px; background: #e5c999; border-radius: 2px; transition: all 0.3s ease; transform-origin: center; }
+    .nb-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nb-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nb-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nb-mobile { display: none; flex-direction: column; padding: 16px 1rem; border-top: 1px solid rgba(229,201,153,0.1); background: rgba(40,0,0,0.98); gap: 4px; }
+    .nb-mobile.open { display: flex; }
+    @media (min-width:1024px) { .nb-mobile { display: none !important; } }
+    .nb-mob-link { padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; text-align: start; background: transparent; color: rgba(255,255,255,0.8); transition: all 0.2s ease; text-decoration: none; }
+    .nb-mob-link:hover, .nb-mob-link.active { color: #e5c999; background: rgba(229,201,153,0.1); }
+    .nb-mob-divider { height: 1px; background: rgba(229,201,153,0.1); margin: 8px 0; }
+    .nb-mob-langs { display: flex; gap: 8px; margin-bottom: 8px; }
+    .nb-mob-lang { flex: 1; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 500; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s ease; }
+    .nb-mob-lang.active { background: rgba(229,201,153,0.15); color: #e5c999; border-color: rgba(229,201,153,0.4); }
+    .nb-mob-auths { display: flex; gap: 8px; }
+    .nb-mob-auths button { flex: 1; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+
+    /* ══════════════════════════════════════
+       COURSES PAGE CONTENT STYLING
+    ══════════════════════════════════════ */
+    .page-header-bg {
+      padding: 3rem 0;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(112,0,0,0.35) 0%, rgba(2,2,73,0.95) 100%);
+    }
+
+    .courses-main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .courses-main-grid {
+        grid-template-columns: 280px 1fr;
+      }
+    }
+
+    /* Sidebar Filter Card */
+    .filter-card {
+      border-radius: 24px;
+      padding: 1.5rem;
+      position: sticky;
+      top: 100px;
+      background: linear-gradient(135deg, rgba(229,201,153,0.05) 0%, rgba(2,2,73,0.1) 100%);
+      border: 1px solid rgba(229,201,153,0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .filter-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(229,201,153,0.85);
+      margin-bottom: 8px;
+    }
+
+    .filter-btns-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255,255,255,0.03);
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      background: rgba(229,201,153,0.08);
+      color: #e5c999;
+    }
+    .filter-btn.active {
+      background: #020249;
+      color: #e5c999;
+      border-color: rgba(229,201,153,0.4);
+      box-shadow: 0 4px 12px rgba(112,0,0,0.4);
+    }
+
+    /* Top Search Bar & Counter */
+    .search-bar-wrap {
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(229,201,153,0.04);
+      border: 1px solid rgba(229,201,153,0.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    @media (min-width: 640px) {
+      .search-bar-wrap {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-input-box {
+      position: relative;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .search-input-box { width: 320px; }
+    }
+
+    .search-input {
+      width: 100%;
+      border-radius: 12px;
+      padding: 10px 16px 10px 38px;
+      font-size: 12px;
+      font-weight: 500;
+      outline: none;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(229,201,153,0.2);
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+    [dir="rtl"] .search-input { padding: 10px 38px 10px 16px; }
+    .search-input:focus {
+      border-color: rgba(229,201,153,0.6);
+      background: rgba(0,0,0,0.35);
+    }
+    .search-input::placeholder { color: rgba(255,255,255,0.35); }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #e5c999;
+      pointer-events: none;
+    }
+    [dir="rtl"] .search-icon { right: 14px; }
+    [dir="ltr"] .search-icon { left: 14px; }
+
+    /* Cards Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) { .courses-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .courses-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Course Card */
+    .c-card {
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: rgba(229,201,153,0.04);
+      border: 1px solid rgba(229,201,153,0.12);
+      border-top: 2px solid rgba(229,201,153,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .c-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(229,201,153,0.12);
+      border-color: rgba(229,201,153,0.55);
+    }
+
+    .c-img-wrap {
+      position: relative;
+      height: 176px;
+      overflow: hidden;
+      background: #1c1210;
+    }
+    .c-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .c-card:hover .c-img-wrap img { transform: scale(1.1); }
+
+    .c-img-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20,0,0,0.9) 0%, rgba(112,0,0,0.2) 55%, transparent 100%);
+    }
+
+    .c-type-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+    }
+    [dir="ltr"] .c-type-badge { right: auto; left: 12px; }
+
+    .c-rating-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .c-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .c-num-badge {
+      font-size: 11px; font-weight: 500;
+      padding: 2px 10px; border-radius: 50px;
+      background: #020249; color: #e5c999;
+      display: inline-block;
+    }
+    .c-level-badge {
+      font-size: 11px;
+      padding: 2px 10px; border-radius: 50px;
+      background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6);
+      display: inline-block;
+    }
+
+    .c-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: rgb(229, 201, 153);
+    }
+
+    .c-desc {
+      font-size: 11px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.5);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .c-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .c-stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(229,201,153,0.04);
+      border: 1px solid rgba(229,201,153,0.08);
+      text-align: center;
+    }
+
+    .c-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .c-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #e5c999;
+    }
+
+    .btn-detail {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(30,77,123,0.5);
+      color: #8bc1f0;
+      background: rgba(30,77,123,0.1);
+      transition: all 0.2s ease;
+    }
+    .btn-detail:hover { background: rgba(30,77,123,0.25); }
+
+    .btn-enroll {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #020249;
+      color: #e5c999;
+      box-shadow: 0 4px 15px rgba(229,201,153,0.2);
+      transition: all 0.2s ease;
+    }
+    .btn-enroll:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(229,201,153,0.35); }
+
+    /* ══════════════════════════════════════
+       AUTH MODAL
+    ══════════════════════════════════════ */
+    .input-field {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(229,201,153,0.25);
+      color: #ffffff; border-radius: 8px;
+      padding: 12px 16px; width: 100%;
+      font-family: 'Cairo', sans-serif; font-size: 13px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .input-field:focus { outline: none; border-color: rgba(229,201,153,0.6); background: rgba(0,0,0,0.35); }
+    .input-field::placeholder { color: rgba(255,255,255,0.3); }
+
+    select.input-field {
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23e5c999' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: left 12px center; padding-left: 36px;
+    }
+    [dir="ltr"] select.input-field { background-position: right 12px center; padding-left: 16px; padding-right: 36px; }
+
+    .auth-overlay {
+      position: fixed; inset: 0; z-index: 2000; display: none;
+      align-items: center; justify-content: center; padding: 1rem;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .auth-overlay.open { display: flex; }
+    .auth-card {
+      position: relative; width: 100%; max-width: 500px; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5); background: #700000; border: 1px solid rgba(229,201,153,0.3);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .auth-header { padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(60,0,0,0.9), rgba(112,0,0,0.8)); border-bottom: 1px solid rgba(229,201,153,0.15); }
+    .auth-tabs { display: flex; border-bottom: 1px solid rgba(229,201,153,0.15); }
+    .auth-tab { flex: 1; padding: 12px; text-align: center; font-size: 14px; font-weight: 600; background: transparent; color: rgba(255,255,255,0.5); border-bottom: 2px solid transparent; transition: all 0.2s ease; cursor: pointer; }
+    .auth-tab.active { color: #e5c999; background: rgba(229,201,153,0.08); border-bottom-color: #e5c999; }
+    .auth-body { padding: 1.5rem; }
+    .auth-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: rgba(229,201,153,0.9); }
+    .auth-icon-wrap { position: relative; }
+    .auth-input-icon { position: absolute; top: 50%; transform: translateY(-50%); color: rgba(229,201,153,0.6); pointer-events: none; }
+    [dir="rtl"] .auth-input-icon.right { right: 12px; }
+    [dir="ltr"] .auth-input-icon.right { left: 12px; }
+    [dir="rtl"] .auth-icon-input { padding-right: 40px; }
+    [dir="ltr"] .auth-icon-input { padding-left: 40px; }
+    .auth-toggle-pass { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(229,201,153,0.6); cursor: pointer; padding: 4px; display: flex; align-items: center; }
+    [dir="rtl"] .auth-toggle-pass { left: 12px; }
+    [dir="ltr"] .auth-toggle-pass { right: 12px; }
+    .auth-submit-btn { width: 100%; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; margin-top: 8px; background: linear-gradient(135deg, rgba(112, 0, 0, 0.6), rgb(2, 2, 73)); color: #ffffff; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.2s ease; cursor: pointer; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    #footer { background: #3a0000; border-top: 1px solid rgba(229,201,153,0.15); }
+    .ft-main { max-width: 1280px; margin: 0 auto; padding: 3rem 1rem; }
+    .ft-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width:640px)  { .ft-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width:1024px) { .ft-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    .ft-logo { height: 56px; object-fit: contain; filter: brightness(1.05); margin-bottom: 1.25rem; }
+    .ft-desc { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.5); margin-bottom: 1.25rem; }
+    .ft-socials { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ft-social-btn { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: rgba(229,201,153,0.1); color: rgba(229,201,153,0.7); border: none; transition: all 0.2s ease; }
+    .ft-col-title { font-weight: 700; font-size: 14px; color: #e5c999; margin-bottom: 1rem; }
+    .ft-links { display: flex; flex-direction: column; gap: 8px; }
+    .ft-link { font-size: 13px; text-align: start; background: none; color: rgba(255,255,255,0.5); padding: 0; transition: color 0.2s ease; text-decoration: none; }
+    .ft-link:hover { color: #e5c999; }
+    .ft-contact { display: flex; flex-direction: column; gap: 12px; }
+    .ft-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.5); }
+    .ft-contact-icon { color: #e5c999; flex-shrink: 0; margin-top: 2px; }
+    .ft-bottom { border-top: 1px solid rgba(229,201,153,0.08); background: rgba(0,0,0,0.35); }
+    .ft-bottom-inner { max-width: 1280px; margin: 0 auto; padding: 16px 1rem; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.3); gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  NAVBAR                                        -->
+<!-- ══════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nb-topbar">
+    <div class="nb-topbar-inner">
+      <div class="nb-topbar-left">
+        <span class="nb-topbar-item">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+          <span dir="ltr">+966 11 XXX XXXX</span>
+        </span>
+        <span class="nb-topbar-item">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>info@lisanal-sharq.sa</span>
+        </span>
+      </div>
+      <div class="nb-topbar-right">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        الرياض، المملكة العربية السعودية
+      </div>
+    </div>
+  </div>
+
+  <div class="nb-main">
+    <a href="index.html" class="nb-logo">
+      <img src="src/imports/2222222222222222.png" alt="معهد لسان الشرق" onerror="this.onerror=null;this.style.display='none';this.parentNode.querySelector('.nb-logo-fallback').style.display='flex';" />
+      <div class="nb-logo-fallback" style="display:none;align-items:center;gap:8px;">
+        <span class="font-cn" style="font-size:1.6rem;font-weight:700;color:#e5c999;">汉语</span>
+        <span style="font-size:13px;font-weight:700;color:#fff;">لسان الشرق</span>
+      </div>
+    </a>
+
+    <div class="nb-links">
+      <a href="index.html" class="nb-link">الرئيسية</a>
+      <a href="courses.html" class="nb-link active">الدورات</a>
+      <a href="index.html#instructors" class="nb-link">المدربون</a>
+      <a href="#" class="nb-link">المكتبة</a>
+      <a href="index.html#blog" class="nb-link">المدونة</a>
+      <a href="#" class="nb-link">عن الصين</a>
+      <a href="index.html#about" class="nb-link">من نحن</a>
+      <a href="index.html#cta" class="nb-link">تواصل معنا</a>
+    </div>
+
+    <div class="nb-controls">
+      <div class="nb-lang-wrap">
+        <button class="nb-lang-btn" onclick="toggleLangDrop()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="nb-lang-label">🇸🇦 العربية</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </button>
+        <div class="nb-lang-drop" id="nb-lang-drop">
+          <button class="nb-lang-item" onclick="selectLang('ar','🇸🇦 العربية')">🇸🇦 <span>العربية</span></button>
+          <button class="nb-lang-item" onclick="selectLang('en','🇺🇸 English')">🇺🇸 <span>English</span></button>
+          <button class="nb-lang-item" onclick="selectLang('zh','🇨🇳 中文')">🇨🇳 <span>中文</span></button>
+        </div>
+      </div>
+      <button class="btn-login" onclick="openAuthModal('login')">تسجيل الدخول</button>
+      <button class="btn-register" onclick="openAuthModal('register')">سجّل الآن</button>
+    </div>
+
+    <button class="nb-hamburger" id="nb-hamburger" onclick="toggleMobile()" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nb-mobile" id="nb-mobile">
+    <a href="index.html" class="nb-mob-link">الرئيسية</a>
+    <a href="courses.html" class="nb-mob-link active">الدورات</a>
+    <a href="index.html#instructors" class="nb-mob-link">المدربون</a>
+    <a href="#" class="nb-mob-link">المكتبة</a>
+    <a href="index.html#blog" class="nb-mob-link">المدونة</a>
+    <a href="#" class="nb-mob-link">عن الصين</a>
+    <a href="index.html#about" class="nb-mob-link">من نحن</a>
+    <a href="index.html#cta" class="nb-mob-link">تواصل معنا</a>
+    <div class="nb-mob-divider"></div>
+    <div class="nb-mob-langs">
+      <button class="nb-mob-lang active" data-lang="ar" onclick="selectMobLang(this,'ar','🇸🇦 العربية')">🇸🇦 عربي</button>
+      <button class="nb-mob-lang" data-lang="en" onclick="selectMobLang(this,'en','🇺🇸 English')">🇺🇸 EN</button>
+      <button class="nb-mob-lang" data-lang="zh" onclick="selectMobLang(this,'zh','🇨🇳 中文')">🇨🇳 中文</button>
+    </div>
+    <div class="nb-mob-auths">
+      <button onclick="openAuthModal('login'); toggleMobile();" style="background:#020249;color:#e5c999;opacity:.8;">تسجيل الدخول</button>
+      <button onclick="openAuthModal('register'); toggleMobile();" style="background:#020249;color:#e5c999;">سجّل الآن</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  COURSES PAGE SECTION                         -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="bg-pattern min-h-screen" style="padding-top: 100px; padding-bottom: 4rem;">
+
+  <!-- Header Banner -->
+  <div class="page-header-bg">
+    <div class="wrap text-center" style="position:relative; z-index:10;">
+      <div class="font-cn text-sm mb-2" style="color: rgba(229,201,153,0.6);">课程列表</div>
+      <h1 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; color: #ffffff; margin-bottom: 12px;">
+        جميع الدورات التدريبية
+      </h1>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.65); max-width: 600px; margin: 0 auto; line-height: 1.8;">
+        استكشف مجموعتنا المتنوعة من الدورات المعتمدة لتعليم اللغة الصينية بأساليب تفاعلية حديثة
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="courses-main-grid">
+
+      <!-- ── Sidebar Filters ── -->
+      <aside class="filter-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(229,201,153,0.12);">
+          <h3 style="font-weight:700; font-size:14px; color:#e5c999; letter-spacing:0.5px;">
+            تصفية الدورات
+          </h3>
+          <div style="width:8px; height:8px; border-radius:50%; background:#e5c999; box-shadow:0 0 8px #e5c999;"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <!-- Category Filter -->
+          <div>
+            <div class="filter-group-title">التصنيف</div>
+            <div class="filter-btns-wrap" id="filter-cat-wrap">
+              <button class="filter-btn active" onclick="setFilter('cat', 'all', this)">الكل</button>
+              <button class="filter-btn" onclick="setFilter('cat', 'hsk', this)">HSK</button>
+              <button class="filter-btn" onclick="setFilter('cat', 'business', this)">أعمال</button>
+              <button class="filter-btn" onclick="setFilter('cat', 'pronunciation', this)">نطق</button>
+              <button class="filter-btn" onclick="setFilter('cat', 'culture', this)">ثقافة</button>
+              <button class="filter-btn" onclick="setFilter('cat', 'travel', this)">سفر</button>
+            </div>
+          </div>
+
+          <!-- Level Filter -->
+          <div>
+            <div class="filter-group-title">المستوى</div>
+            <div class="filter-btns-wrap" id="filter-level-wrap">
+              <button class="filter-btn active" onclick="setFilter('level', 'all', this)">الكل</button>
+              <button class="filter-btn" onclick="setFilter('level', 'beginner', this)">مبتدئ</button>
+              <button class="filter-btn" onclick="setFilter('level', 'intermediate', this)">متوسط</button>
+              <button class="filter-btn" onclick="setFilter('level', 'advanced', this)">متقدم</button>
+              <button class="filter-btn" onclick="setFilter('level', 'all_levels', this)">جميع المستويات</button>
+            </div>
+          </div>
+
+          <!-- Type Filter -->
+          <div>
+            <div class="filter-group-title">النمط</div>
+            <div class="filter-btns-wrap" id="filter-type-wrap">
+              <button class="filter-btn active" onclick="setFilter('type', 'all', this)">الكل</button>
+              <button class="filter-btn" onclick="setFilter('type', 'presence', this)">حضوري</button>
+              <button class="filter-btn" onclick="setFilter('type', 'online-sync', this)">إلكتروني متزامن</button>
+              <button class="filter-btn" onclick="setFilter('type', 'online-async', this)">إلكتروني ذاتي</button>
+              <button class="filter-btn" onclick="setFilter('type', 'blended', this)">مدمج</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Content Area ── -->
+      <main style="display:flex; flex-direction:column; gap:1.5rem;">
+
+        <!-- Top Search & Results Bar -->
+        <div class="search-bar-wrap">
+          <!-- Search Input -->
+          <div class="search-input-box">
+            <input type="text" id="course-search-input" class="search-input" placeholder="ابحث باسم الدورة أو الكلمة..." oninput="handleSearch(this.value)" />
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+
+          <!-- Counter -->
+          <div style="font-size:12px; font-weight:500; color:rgba(229,201,153,0.8); display:flex; align-items:center; gap:8px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#e5c999; animation: pulse 2s infinite; display:block;"></span>
+            <span id="courses-count-text">8 دورات متاحة للتعلم</span>
+          </div>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="courses-grid" id="all-courses-grid">
+          <!-- Dynamically Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="no-courses-state" style="display:none; text-align:center; padding:4rem 1rem; border-radius:24px; background:rgba(229,201,153,0.02); border:1px solid rgba(229,201,153,0.08);">
+          <div class="font-cn" style="font-size:3rem; color:rgba(229,201,153,0.2); margin-bottom:1rem;">找不到</div>
+          <p style="font-size:14px; color:rgba(255,255,255,0.5);">لا توجد دورات تطابق بحثك أو الفلاتر المحددة</p>
+        </div>
+
+        <!-- Load More Button -->
+        <div id="load-more-wrap" style="text-align:center; padding-top:1.5rem; display:none;">
+          <button onclick="loadMoreCourses()" style="padding:12px 32px; border-radius:16px; font-weight:700; font-size:13px; color:#fff; background:#020249; border:1px solid #020249; display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 25px rgba(0,0,0,0.3); transition:all 0.2s ease;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <span id="load-more-btn-text">عرض المزيد من الدورات</span>
+          </button>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  AUTH MODAL                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="auth-overlay" id="auth-overlay" onclick="if(event.target===this) closeAuthModal()">
+  <div class="auth-card" onclick="event.stopPropagation()">
+    <div class="auth-header">
+      <div>
+        <h2 id="auth-modal-title" style="font-size:1.25rem;font-weight:700;color:#e5c999;">تسجيل الدخول</h2>
+        <p id="auth-modal-subtitle" style="font-size:11px;margin-top:4px;color:rgba(229,201,153,0.7);display:none;">الخطوة 1 من 2</p>
+      </div>
+      <button onclick="closeAuthModal()" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(229,201,153,0.1);color:#e5c999;border:none;cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">تسجيل الدخول</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">إنشاء حساب جديد</button>
+    </div>
+
+    <div class="auth-body">
+      <form id="form-login" onsubmit="handleAuthSubmit(event, 'login')" style="display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <label class="auth-label">البريد الإلكتروني</label>
+          <div class="auth-icon-wrap">
+            <input type="email" class="input-field auth-icon-input" placeholder="example@email.com" required dir="ltr" />
+            <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+        </div>
+        <div>
+          <label class="auth-label">كلمة المرور</label>
+          <div class="auth-icon-wrap">
+            <input type="password" id="login-pass-input" class="input-field auth-icon-input" placeholder="••••••••" required dir="ltr" style="padding-left:40px;padding-right:40px;" />
+            <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <button type="button" class="auth-toggle-pass" onclick="togglePassVisibility('login-pass-input', this)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="auth-submit-btn">تسجيل الدخول</button>
+        <p style="text-align:center;font-size:12px;margin-top:8px;">
+          <button type="button" onclick="switchAuthMode('register')" style="color:#e5c999;text-decoration:underline;background:none;border:none;cursor:pointer;">ليس لديك حساب؟ سجل الآن</button>
+        </p>
+      </form>
+
+      <form id="form-register" onsubmit="handleAuthSubmit(event, 'register')" style="display:none;flex-direction:column;gap:16px;">
+        <div id="reg-step-1" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <label class="auth-label">رقم الهوية / الإقامة *</label>
+            <div class="auth-icon-wrap">
+              <input type="text" class="input-field auth-icon-input" placeholder="1234567890" required dir="ltr" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">الاسم الرباعي (بالعربية) *</label>
+            <div class="auth-icon-wrap">
+              <input type="text" class="input-field auth-icon-input" placeholder="الاسم الأول الثاني الثالث الرابع" required />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">الجنس *</label>
+            <div style="display:flex;gap:12px;">
+              <button type="button" id="gender-male" onclick="setGender('male')" style="flex:1;padding:10px;border-radius:8px;font-size:13px;font-weight:500;background:rgba(229,201,153,0.2);color:#e5c999;border:1px solid #e5c999;cursor:pointer;">ذكر</button>
+              <button type="button" id="gender-female" onclick="setGender('female')" style="flex:1;padding:10px;border-radius:8px;font-size:13px;font-weight:500;background:rgba(0,0,0,0.2);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.1);cursor:pointer;">أنثى</button>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">رقم الجوال *</label>
+            <div class="auth-icon-wrap">
+              <input type="tel" class="input-field auth-icon-input" placeholder="05XXXXXXXX" required dir="ltr" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">المدينة *</label>
+            <select class="input-field select-field" required>
+              <option value="">-- اختر المدينة --</option>
+              <option value="الرياض">الرياض</option>
+              <option value="جدة">جدة</option>
+              <option value="مكة المكرمة">مكة المكرمة</option>
+              <option value="المدينة المنورة">المدينة المنورة</option>
+              <option value="الدمام">الدمام</option>
+              <option value="أبها">أبها</option>
+              <option value="تبوك">تبوك</option>
+              <option value="القصيم">القصيم</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="reg-step-2" style="display:none;flex-direction:column;gap:16px;">
+          <div>
+            <label class="auth-label">البريد الإلكتروني *</label>
+            <div class="auth-icon-wrap">
+              <input type="email" class="input-field auth-icon-input" placeholder="example@email.com" required dir="ltr" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">كلمة المرور *</label>
+            <div class="auth-icon-wrap">
+              <input type="password" id="reg-pass-input" class="input-field auth-icon-input" placeholder="••••••••" required dir="ltr" style="padding-left:40px;padding-right:40px;" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <button type="button" class="auth-toggle-pass" onclick="togglePassVisibility('reg-pass-input', this)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">تأكيد كلمة المرور *</label>
+            <div class="auth-icon-wrap">
+              <input type="password" class="input-field auth-icon-input" placeholder="••••••••" required dir="ltr" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <button type="button" id="reg-prev-btn" onclick="setRegStep(1)" style="display:none;flex:1;padding:12px;border-radius:12px;font-weight:500;font-size:14px;border:1px solid rgba(229,201,153,0.4);color:#e5c999;background:rgba(0,0,0,0.1);cursor:pointer;">السابق</button>
+          <button type="submit" id="reg-submit-btn" class="auth-submit-btn" style="flex:1;margin-top:0;">التالي</button>
+        </div>
+
+        <p style="text-align:center;font-size:12px;margin-top:8px;">
+          <button type="button" onclick="switchAuthMode('login')" style="color:#e5c999;text-decoration:underline;background:none;border:none;cursor:pointer;">لديك حساب بالفعل؟ سجل الدخول</button>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  FOOTER                                        -->
+<!-- ══════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="ft-main">
+    <div class="ft-grid">
+      <div>
+        <img class="ft-logo" src="src/imports/2222222222222222.png" alt="معهد لسان الشرق" onerror="this.onerror=null;this.style.display='none';" />
+        <p class="ft-desc">
+          معهد لسان الشرق للغة الصينية — المنصة التعليمية السعودية الأولى المتخصصة في تعليم اللغة الصينية. نحن ملتزمون بتقديم أفضل تجربة تعليمية للمتدربين.
+        </p>
+        <div class="ft-socials">
+          <button class="ft-social-btn" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></button>
+          <button class="ft-social-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></button>
+          <button class="ft-social-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="ft-col-title">روابط سريعة</h4>
+        <div class="ft-links">
+          <a href="index.html" class="ft-link">الرئيسية</a>
+          <a href="courses.html" class="ft-link">الدورات</a>
+          <a href="index.html#instructors" class="ft-link">المدربون</a>
+          <a href="#" class="ft-link">المكتبة</a>
+          <a href="index.html#blog" class="ft-link">المدونة</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="ft-col-title" style="color:transparent;">تكملة</h4>
+        <div class="ft-links">
+          <a href="#" class="ft-link">عن الصين</a>
+          <a href="index.html#about" class="ft-link">من نحن</a>
+          <a href="index.html#cta" class="ft-link">تواصل معنا</a>
+          <a href="#" class="ft-link">الشروط والأحكام</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="ft-col-title">تواصل معنا</h4>
+        <div class="ft-contact">
+          <div class="ft-contact-item">
+            <svg class="ft-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
+            <span dir="ltr">+966 11 XXX XXXX</span>
+          </div>
+          <div class="ft-contact-item">
+            <svg class="ft-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>info@lisanal-sharq.sa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft-bottom">
+    <div class="ft-bottom-inner">
+      <span>© 2025 معهد لسان الشرق للغة الصينية. جميع الحقوق محفوظة</span>
+      <span class="font-cn" style="color:rgba(229,201,153,0.3);">东方语中文学院 ®</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  JAVASCRIPT                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<script>
+/* ── All Courses Data ── */
+const coursesData = [
+  {
+    id: 'hsk1',
+    num: 'CHN-001',
+    name: 'اللغة الصينية - المستوى الأول (HSK 1)',
+    desc: 'دورة شاملة للمبتدئين تعلمك أساسيات اللغة الصينية من نطق وكتابة وقراءة، مع التركيز على الحياة اليومية والتواصل البسيط',
+    hours: 20, days: 10, enrolled: 18, cap: 25,
+    price: 1200, rating: 4.8, reviewCount: 124,
+    type: 'presence', level: 'beginner', cat: 'hsk',
+    img: 'https://images.unsplash.com/photo-1607703122153-a168e45aafb7?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'hsk2',
+    num: 'CHN-002',
+    name: 'اللغة الصينية - المستوى الثاني (HSK 2)',
+    desc: 'دورة للمستوى المبتدئ المتقدم تبني على أساس HSK 1 وتوسع مفرداتك وقدرتك على التواصل في مواقف أكثر تنوعاً',
+    hours: 25, days: 12, enrolled: 15, cap: 20,
+    price: 1400, rating: 4.7, reviewCount: 89,
+    type: 'blended', level: 'beginner', cat: 'hsk',
+    img: 'https://images.unsplash.com/photo-1636202339022-7d67f7447e3a?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'hsk3',
+    num: 'CHN-003',
+    name: 'اللغة الصينية - المستوى الثالث (HSK 3)',
+    desc: 'دورة للمستوى المتوسط تمكنك من التواصل بثقة في معظم المواقف اليومية والمهنية، مع توسع كبير في الثروة اللغوية',
+    hours: 30, days: 15, enrolled: 12, cap: 18,
+    price: 1600, rating: 4.9, reviewCount: 67,
+    type: 'online-sync', level: 'intermediate', cat: 'hsk',
+    img: 'https://images.unsplash.com/photo-1675298756751-61fd771e498d?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'business-chinese',
+    num: 'CHN-004',
+    name: 'الصينية للأعمال والتجارة',
+    desc: 'دورة متخصصة للمحترفين تعلمك اللغة الصينية في بيئة الأعمال، من المفاوضات والعروض التقديمية وكتابة المراسلات الرسمية',
+    hours: 40, days: 20, enrolled: 11, cap: 15,
+    price: 2200, rating: 4.9, reviewCount: 45,
+    type: 'blended', level: 'advanced', cat: 'business',
+    img: 'https://images.unsplash.com/photo-1518982074995-47ce824cea56?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'mandarin-pronunciation',
+    num: 'CHN-005',
+    name: 'نطق الماندرين الصحيح',
+    desc: 'دورة متخصصة في النطق الصحيح للغة الصينية الماندرين، مع التركيز على التنغيم والإيقاع وتصحيح الأخطاء الشائعة',
+    hours: 15, days: 8, enrolled: 25, cap: 30,
+    price: 800, rating: 4.6, reviewCount: 98,
+    type: 'online-async', level: 'all', cat: 'pronunciation',
+    img: 'https://images.unsplash.com/photo-1627242412929-9addcd5599fe?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'calligraphy',
+    num: 'CHN-006',
+    name: 'الخط الصيني التقليدي',
+    desc: 'دورة فنية رائعة تعلمك فن الخط الصيني التقليدي، من الأدوات الأساسية إلى رسم الأحرف بأسلوب احترافي',
+    hours: 20, days: 10, enrolled: 10, cap: 12,
+    price: 1000, rating: 4.8, reviewCount: 56,
+    type: 'presence', level: 'all', cat: 'culture',
+    img: 'https://images.unsplash.com/photo-1582895516735-25a974f11f2c?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'travel-chinese',
+    num: 'CHN-007',
+    name: 'الصينية للسفر والسياحة',
+    desc: 'دورة عملية سريعة لمن يخطط للسفر إلى الصين، تعلمك العبارات الضرورية للتنقل والإقامة والتسوق والطوارئ',
+    hours: 18, days: 9, enrolled: 20, cap: 25,
+    price: 900, rating: 4.7, reviewCount: 112,
+    type: 'online-sync', level: 'beginner', cat: 'travel',
+    img: 'https://images.unsplash.com/photo-1690619938563-b628729df6a1?w=600&h=400&fit=crop&auto=format'
+  },
+  {
+    id: 'chinese-culture',
+    num: 'CHN-008',
+    name: 'الثقافة الصينية وحضارتها',
+    desc: 'رحلة ثقافية غنية لاستكشاف حضارة الصين العريقة، من الفلسفة والفنون إلى العادات والتقاليد والمطبخ الصيني',
+    hours: 12, days: 6, enrolled: 32, cap: 40,
+    price: 600, rating: 4.9, reviewCount: 178,
+    type: 'online-async', level: 'all', cat: 'culture',
+    img: 'https://images.unsplash.com/photo-1593421631177-c15a03f99299?w=600&h=400&fit=crop&auto=format'
+  }
+];
+
+const typeLabels = {
+  'presence':     { label: 'حضوري',           bg: '#700000' },
+  'online-sync':  { label: 'إلكتروني متزامن',  bg: '#1e4d7b' },
+  'online-async': { label: 'إلكتروني ذاتي',    bg: '#1c1210' },
+  'blended':      { label: 'مدمج',             bg: 'rgba(180,140,60,0.85)' }
+};
+
+const levelLabels = {
+  'beginner':     'مبتدئ',
+  'intermediate': 'متوسط',
+  'advanced':     'متقدم',
+  'all':          'جميع المستويات'
+};
+
+/* ── Filter State ── */
+let currentCat = 'all';
+let currentLevel = 'all';
+let currentType = 'all';
+let searchQuery = '';
+let visibleCount = 6;
+
+function renderStars(rating) {
+  return [1,2,3,4,5].map(i => {
+    const f = i <= Math.round(rating);
+    return `<svg width="10" height="10" viewBox="0 0 24 24" fill="${f ? '#e5c999' : 'none'}" stroke="${f ? '#e5c999' : 'rgba(229,201,153,0.3)'}" stroke-width="1.5"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>`;
+  }).join('');
+}
+
+function filterCourses() {
+  return coursesData.filter(c => {
+    const q = searchQuery.toLowerCase().trim();
+    const matchSearch = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+    const matchCat = currentCat === 'all' || c.cat === currentCat;
+    const matchLevel = currentLevel === 'all' || currentLevel === 'all_levels' || c.level === currentLevel || (currentLevel === 'all_levels' && c.level === 'all');
+    const matchType = currentType === 'all' || c.type === currentType;
+
+    return matchSearch && matchCat && matchLevel && matchType;
+  });
+}
+
+function renderCoursesList() {
+  const filtered = filterCourses();
+  const shown = filtered.slice(0, visibleCount);
+  const grid = document.getElementById('all-courses-grid');
+  const emptyState = document.getElementById('no-courses-state');
+  const loadMoreWrap = document.getElementById('load-more-wrap');
+
+  // Update counter
+  document.getElementById('courses-count-text').textContent = `${filtered.length} دورة متاحة للتعلم`;
+
+  if (filtered.length === 0) {
+    grid.style.display = 'none';
+    emptyState.style.display = 'block';
+    loadMoreWrap.style.display = 'none';
+    return;
+  }
+
+  grid.style.display = 'grid';
+  emptyState.style.display = 'none';
+
+  grid.innerHTML = shown.map(c => {
+    const tInfo = typeLabels[c.type] || { label: c.type, bg: '#700000' };
+    const lText = levelLabels[c.level] || 'جميع المستويات';
+    const fillPct = Math.round((c.enrolled / c.cap) * 100);
+
+    return `
+      <div class="c-card">
+        <!-- Card Image -->
+        <div class="c-img-wrap">
+          <img src="${c.img}" alt="${c.name}" loading="lazy" />
+          <div class="c-img-ov"></div>
+
+          <!-- Type Badge -->
+          <div class="c-type-badge">
+            <span class="badge" style="background:${tInfo.bg}; color:#ffffff; opacity:0.95;">${tInfo.label}</span>
+          </div>
+
+          <!-- Rating -->
+          <div class="c-rating-bar">
+            <div style="display:flex; align-items:center; gap:4px;">
+              <div style="display:flex; gap:1px;">${renderStars(c.rating)}</div>
+              <span style="font-size:11px; font-weight:500; color:#e5c999;">${c.rating}</span>
+            </div>
+            <span style="font-size:11px; color:rgba(229,201,153,0.6);">(${c.reviewCount})</span>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="c-body">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="c-num-badge">${c.num}</span>
+            <span class="c-level-badge">${lText}</span>
+          </div>
+
+          <h3 class="c-title">${c.name}</h3>
+          <p class="c-desc">${c.desc}</p>
+
+          <!-- Stats Grid -->
+          <div class="c-stats-grid">
+            <div class="c-stat-box">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e5c999" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span style="margin-top:2px; font-weight:600; color:#fff;">${c.hours}</span>
+              <span>ساعة</span>
+            </div>
+            <div class="c-stat-box">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e5c999" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span style="margin-top:2px; font-weight:600; color:#fff;">${c.enrolled}</span>
+              <span>مسجل</span>
+            </div>
+            <div class="c-stat-box">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e5c999" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span style="margin-top:2px; font-weight:600; color:#fff;">${c.days}</span>
+              <span>يوم</span>
+            </div>
+          </div>
+
+          <!-- Capacity Bar -->
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:4px;">
+              <span>المقاعد: ${c.cap}</span>
+              <span style="color:${fillPct >= 80 ? '#f87171' : 'rgba(229,201,153,0.7)'};">${fillPct}%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:${fillPct}%;"></div>
+            </div>
+          </div>
+
+          <!-- Footer Price & CTAs -->
+          <div class="c-foot">
+            <div class="c-price">${c.price.toLocaleString('ar-SA')} <span style="font-size:11px; font-weight:400; color:rgba(229,201,153,0.7);">ر.س</span></div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-detail" onclick="openCourseDetails('${c.id}')">التفاصيل</button>
+              <button class="btn-enroll" onclick="openAuthModal('register')">سجّل الآن</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Load More Button Visibility
+  if (visibleCount < filtered.length) {
+    loadMoreWrap.style.display = 'block';
+    document.getElementById('load-more-btn-text').textContent = `عرض المزيد من الدورات (${filtered.length - visibleCount} دورة متبقية)`;
+  } else {
+    loadMoreWrap.style.display = 'none';
+  }
+}
+
+function setFilter(type, val, btn) {
+  if (type === 'cat') {
+    currentCat = val;
+    document.querySelectorAll('#filter-cat-wrap .filter-btn').forEach(b => b.classList.remove('active'));
+  } else if (type === 'level') {
+    currentLevel = val;
+    document.querySelectorAll('#filter-level-wrap .filter-btn').forEach(b => b.classList.remove('active'));
+  } else if (type === 'type') {
+    currentType = val;
+    document.querySelectorAll('#filter-type-wrap .filter-btn').forEach(b => b.classList.remove('active'));
+  }
+  btn.classList.add('active');
+  visibleCount = 6;
+  renderCoursesList();
+}
+
+function handleSearch(val) {
+  searchQuery = val;
+  visibleCount = 6;
+  renderCoursesList();
+}
+
+function loadMoreCourses() {
+  visibleCount += 6;
+  renderCoursesList();
+}
+
+function openCourseDetails(id) {
+  const c = coursesData.find(item => item.id === id);
+  if(c) alert(`تفاصيل دورة: ${c.name}\nالسعر: ${c.price} ر.س\nعدد الساعات: ${c.hours}`);
+}
+
+/* ── Navbar & Language JS ── */
+function setLanguage(code, label) {
+  const dir = (code === 'ar') ? 'rtl' : 'ltr';
+  document.documentElement.setAttribute('dir', dir);
+  document.documentElement.setAttribute('lang', code);
+  document.body.setAttribute('dir', dir);
+
+  if (label) document.getElementById('nb-lang-label').textContent = label;
+
+  document.querySelectorAll('.nb-mob-lang').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === code);
+  });
+}
+function toggleMobile() {
+  document.getElementById('nb-mobile').classList.toggle('open');
+  document.getElementById('nb-hamburger').classList.toggle('open');
+}
+function toggleLangDrop() {
+  document.getElementById('nb-lang-drop').classList.toggle('open');
+}
+function selectLang(code, label) {
+  setLanguage(code, label);
+  document.getElementById('nb-lang-drop').classList.remove('open');
+}
+function selectMobLang(btn, code, label) {
+  setLanguage(code, label);
+}
+document.addEventListener('click', e => {
+  const wrap = document.querySelector('.nb-lang-wrap');
+  if(wrap && !wrap.contains(e.target)) document.getElementById('nb-lang-drop').classList.remove('open');
+});
+
+/* ── Auth Modal JS ── */
+let currentAuthMode = 'login';
+let currentRegStep = 1;
+function openAuthModal(mode = 'login') {
+  currentAuthMode = mode; currentRegStep = 1; updateAuthUI();
+  document.getElementById('auth-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAuthModal() {
+  document.getElementById('auth-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function switchAuthMode(mode) { currentAuthMode = mode; currentRegStep = 1; updateAuthUI(); }
+function setRegStep(step) { currentRegStep = step; updateAuthUI(); }
+function setGender(g) {
+  const m = document.getElementById('gender-male'); const f = document.getElementById('gender-female');
+  if (g === 'male') {
+    m.style.background = 'rgba(229,201,153,0.2)'; m.style.color = '#e5c999'; m.style.borderColor = '#e5c999';
+    f.style.background = 'rgba(0,0,0,0.2)'; f.style.color = 'rgba(255,255,255,0.6)'; f.style.borderColor = 'rgba(255,255,255,0.1)';
+  } else {
+    f.style.background = 'rgba(229,201,153,0.2)'; f.style.color = '#e5c999'; f.style.borderColor = '#e5c999';
+    m.style.background = 'rgba(0,0,0,0.2)'; m.style.color = 'rgba(255,255,255,0.6)'; m.style.borderColor = 'rgba(255,255,255,0.1)';
+  }
+}
+function togglePassVisibility(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = (inp.type === 'password') ? 'text' : 'password';
+}
+function updateAuthUI() {
+  const isLogin = currentAuthMode === 'login';
+  document.getElementById('auth-modal-title').textContent = isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+  const sub = document.getElementById('auth-modal-subtitle');
+  if (!isLogin) { sub.style.display = 'block'; sub.textContent = `الخطوة ${currentRegStep} من 2`; } else { sub.style.display = 'none'; }
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+  document.getElementById('form-login').style.display = isLogin ? 'flex' : 'none';
+  document.getElementById('form-register').style.display = !isLogin ? 'flex' : 'none';
+  if (!isLogin) {
+    const s1 = currentRegStep === 1;
+    document.getElementById('reg-step-1').style.display = s1 ? 'flex' : 'none';
+    document.getElementById('reg-step-2').style.display = !s1 ? 'flex' : 'none';
+    document.getElementById('reg-prev-btn').style.display = !s1 ? 'block' : 'none';
+    document.getElementById('reg-submit-btn').textContent = s1 ? 'التالي' : 'إنشاء الحساب';
+  }
+}
+function handleAuthSubmit(e, mode) {
+  e.preventDefault();
+  if (mode === 'register' && currentRegStep === 1) { setRegStep(2); return; }
+  closeAuthModal(); alert(mode === 'login' ? 'تم تسجيل الدخول بنجاح!' : 'تم إنشاء الحساب بنجاح!');
+}
+
+/* ── Init ── */
+renderCoursesList();
+</script>
+</body>
+</html>

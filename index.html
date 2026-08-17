@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="منصة معهد لسان الشرق - أول منصة تعليمية سعودية متخصصة في تعليم اللغة الصينية الماندرين. دورات HSK، مدربون متخصصون، تعليم حضوري وإلكتروني." />
+  <title>منصة هان يوي | تعلم اللغة الصينية في المملكة العربية السعودية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #700000;
+      color: #ffffff;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      outline: none;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #4a0000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #e5c999;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c9a96e;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatY {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    @keyframes shimmerText {
+      0% {
+        background-position: -200% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .afu {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .d1 {
+      animation-delay: 0.1s;
+    }
+
+    .d2 {
+      animation-delay: 0.2s;
+    }
+
+    .d3 {
+      animation-delay: 0.3s;
+    }
+
+    .d4 {
+      animation-delay: 0.4s;
+    }
+
+    /* ─── Fonts ─── */
+    .font-cn {
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+
+    /* ─── Gold text effects ─── */
+    .gold-gradient {
+      background: linear-gradient(135deg, #e5c999 0%, #f0dab0 50%, #c9a96e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-animated {
+      background: linear-gradient(90deg, #c9a96e 0%, #f0dab0 30%, #e5c999 50%, #f0dab0 70%, #c9a96e 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerText 3s linear infinite;
+    }
+
+    /* ─── Layout ─── */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ─── Section Dividers ─── */
+    .sdiv {
+      height: 20px;
+      background-image:
+        linear-gradient(90deg, transparent, rgba(229, 201, 153, 0.45) 12%, rgba(229, 201, 153, 0.45) 88%, transparent),
+        url('src/imports/4.png');
+      background-repeat: no-repeat, repeat-x;
+      background-position: center, center;
+      background-size: 100% 1px, 41px 43px;
+      opacity: 0.85;
+    }
+
+    .sdiv-sm {
+      height: 20px;
+      background-image:
+        linear-gradient(90deg, transparent, rgba(229, 201, 153, 0.45) 12%, rgba(229, 201, 153, 0.45) 88%, transparent),
+        url('src/imports/4.png');
+      background-repeat: no-repeat, repeat-x;
+      background-position: center, center;
+      background-size: 100% 1px, 41px 41px;
+      opacity: 0.85;
+    }
+
+    /* ─── Backgrounds ─── */
+    .bg-pattern {
+      background-color: #700000;
+      background-image: url('src/imports/3.jpg');
+      background-repeat: repeat;
+      background-size: 350px 350px;
+    }
+
+    .bg-dark-red {
+      background: rgba(100, 10, 10, 0.95);
+    }
+
+    /* ─── Glass card ─── */
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 201, 153, 0.4);
+    }
+
+    /* ─── Hover card ─── */
+    .ch {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .ch:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(229, 201, 153, 0.12);
+    }
+
+    /* ─── Badge ─── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* ─── Progress ─── */
+    .pbar {
+      height: 6px;
+      background: rgba(229, 201, 153, 0.15);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pfill {
+      height: 100%;
+      background: linear-gradient(90deg, #020249, #e5c999);
+      border-radius: 3px;
+      transition: width .6s ease;
+    }
+
+    /* ─── Section label ─── */
+    .slabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .slabel-line {
+      height: 1px;
+      width: 48px;
+      background: #e5c999;
+    }
+
+    .slabel-text {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #e5c999;
+    }
+
+    /* ─── Section header flex ─── */
+    .shf {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── Stars ─── */
+    .stars {
+      display: flex;
+      gap: 2px;
+    }
+
+    /* ═══════════════════════════════ HERO ═══════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #3d0a0a;
+    }
+
+    .h-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1518982074995-47ce824cea56?w=1920&h=1080&fit=crop&auto=format') center/cover;
+    }
+
+    .h-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(60, 0, 0, .92) 0%, rgba(80, 0, 0, .75) 50%, rgba(112, 0, 0, .45) 100%);
+    }
+
+    .h-orb {
+      position: absolute;
+      top: 25%;
+      right: 33%;
+      width: 384px;
+      height: 384px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(112, 0, 0, .25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .h-cn {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 18rem;
+      font-weight: 700;
+      color: rgba(229, 201, 153, .05);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      display: none;
+    }
+
+    @media (min-width:1280px) {
+      .h-cn {
+        display: block;
+      }
+    }
+
+    .h-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 3rem 0 5rem;
+    }
+
+    .h-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    @media (min-width:1024px) {
+      .h-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Hero text card */
+    .h-card {
+      border-radius: 24px;
+      padding: 2rem;
+      background: rgba(0, 0, 0, .25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(229, 201, 153, .15);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, .3);
+    }
+
+    @media (min-width:768px) {
+      .h-card {
+        padding: 3rem;
+      }
+    }
+
+    .h-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      background: rgba(229, 201, 153, .12);
+      border: 1px solid rgba(229, 201, 153, .3);
+    }
+
+    .h-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e5c999;
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .h-h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .h-sub {
+      font-size: clamp(14px, 1.5vw, 17px);
+      line-height: 1.8;
+      color: rgba(255, 255, 255, .65);
+      margin-bottom: 2rem;
+    }
+
+    .h-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .h-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .h-stat-v {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #e5c999;
+    }
+
+    .h-stat-l {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    /* Hero video */
+    .h-vid-panel {
+      display: none;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (min-width:1024px) {
+      .h-vid-panel {
+        display: flex;
+      }
+    }
+
+    .h-vid-wrap {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      flex: 1;
+      min-height: 420px;
+      border: 2px solid rgba(229, 201, 153, .3);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(229, 201, 153, .08);
+    }
+
+    .h-vid-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .h-vid-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 0, 0, .55) 0%, transparent 40%, rgba(20, 0, 0, .15) 100%);
+      pointer-events: none;
+    }
+
+    .h-vid-ib {
+      position: absolute;
+      inset: 8px;
+      border-radius: 18px;
+      border: 1px solid rgba(229, 201, 153, .25);
+      pointer-events: none;
+    }
+
+    .h-float-card {
+      border-radius: 16px;
+      padding: 20px 32px;
+      text-align: center;
+      margin: -48px 40px 0;
+      position: relative;
+      z-index: 10;
+      background: #020249;
+      border: 1px solid rgba(229, 201, 153, .25);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+    }
+
+    .h-live {
+      position: absolute;
+      left: -12px;
+      top: 24px;
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(2, 2, 73, .85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(229, 201, 153, .3);
+    }
+
+    /* Scroll indicator */
+    .scroll-ind {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      animation: floatY 3s ease-in-out infinite;
+    }
+
+    .scroll-mouse {
+      width: 24px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid rgba(229, 201, 153, .4);
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    .scroll-dot {
+      width: 4px;
+      height: 8px;
+      border-radius: 2px;
+      background: #e5c999;
+    }
+
+    /* ═══════════════════════════════ ABOUT ═══════════════════════════════ */
+    #about {
+      padding: 5rem 0;
+    }
+
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width:1024px) {
+      .ab-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ab-mvg {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width:640px) {
+      .ab-mvg {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ab-mvg-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .05);
+      backdrop-filter: blur(12px);
+      border-left: 1px solid rgba(229, 201, 153, .2);
+      border-right: 1px solid rgba(229, 201, 153, .2);
+      border-bottom: 1px solid rgba(229, 201, 153, .2);
+    }
+
+    .ab-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      min-height: 380px;
+    }
+
+    .ab-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ab-col-off {
+      margin-top: 24px;
+    }
+
+    .ab-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 192px;
+      background: #161616;
+    }
+
+    .ab-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ab-stat {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #020249;
+      border: 1px solid #020249;
+    }
+
+    /* ═══════════════════════════════ COURSES ═══════════════════════════════ */
+    #courses {
+      padding: 5rem 0;
+    }
+
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width:768px) {
+      .cc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width:1024px) {
+      .cc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cc {
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: rgba(229, 201, 153, .05);
+      border: 1px solid rgba(229, 201, 153, .12);
+      border-top: 2px solid rgba(229, 201, 153, .45);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .cc:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(229, 201, 153, .12);
+      border-color: rgba(229, 201, 153, .55);
+    }
+
+    .cc-img {
+      position: relative;
+      height: 176px;
+      overflow: hidden;
+      background: #161616;
+    }
+
+    .cc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .cc:hover .cc-img img {
+      transform: scale(1.1);
+    }
+
+    .cc-img-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 2, 73, .9) 0%, rgba(112, 0, 0, .2) 50%, transparent 100%);
+    }
+
+    .cc-type {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+    }
+
+    .cc-rat {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cc-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cc-num {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: #020249;
+      color: #fff;
+      display: inline-block;
+    }
+
+    .cc-name {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    .cc-desc {
+      font-size: 11px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .5);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cc-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .cc-mi {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cc-icon {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .cc-cap {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .4);
+      margin-bottom: 4px;
+    }
+
+    .cc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .cc-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #e5c999;
+    }
+
+    .cc-acts {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-og {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(229, 201, 153, .3);
+      color: #e5c999;
+      background: transparent;
+      transition: all .2s ease;
+    }
+
+    .btn-og:hover {
+      background: rgba(229, 201, 153, .08);
+    }
+
+    .btn-ns {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #020249;
+      color: rgb(139, 193, 240);
+      border: 1px solid rgba(30, 77, 123, .5);
+      transition: all .2s ease;
+    }
+
+    /* ═══════════════════════════════ INSTRUCTORS ═══════════════════════════════ */
+    #instructors {
+      padding: 5rem 0;
+    }
+
+    .ic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width:640px) {
+      .ic-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width:1024px) {
+      .ic-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .ic {
+      border-radius: 16px;
+      text-align: center;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, .05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 201, 153, .4);
+      border-top: 2px solid rgba(229, 201, 153, .35);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .ic:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(229, 201, 153, .12);
+    }
+
+    .ic-pw {
+      position: relative;
+    }
+
+    .ic-ph {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(229, 201, 153, .4);
+      transition: all .3s ease;
+    }
+
+    .ic:hover .ic-ph {
+      border-color: rgba(229, 201, 153, .8);
+      transform: scale(1.05);
+    }
+
+    .ic-aw {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #700000;
+      border: 2px solid #161616;
+    }
+
+    .ic-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .ic-title {
+      font-size: 11px;
+      margin-top: 2px;
+      line-height: 1.4;
+      color: rgba(229, 201, 153, .7);
+    }
+
+    .ic-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .ic-sv {
+      font-weight: 700;
+      font-size: 13px;
+      color: #e5c999;
+    }
+
+    .ic-tags {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .ic-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: #020249;
+      color: rgba(229, 201, 153, .7);
+    }
+
+    .ic-btn {
+      width: 100%;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #020249;
+      color: #e5c999;
+      opacity: .7;
+      border: none;
+      transition: all .2s ease;
+    }
+
+    .ic-btn:hover {
+      opacity: 1;
+    }
+
+    /* ═══════════════════════════════ BLOG ═══════════════════════════════ */
+    #blog {
+      padding: 5rem 0;
+    }
+
+    .bc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width:768px) {
+      .bc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .bc {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(229, 201, 153, .05);
+      border: 1px solid rgba(229, 201, 153, .22);
+      border-top: 2px solid rgba(229, 201, 153, .45);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .bc:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(229, 201, 153, .12);
+      border-color: rgba(229, 201, 153, .55);
+    }
+
+    .bc-img {
+      position: relative;
+      height: 176px;
+      overflow: hidden;
+      background: #161616;
+    }
+
+    .bc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bc-img-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 2, 73, .9) 0%, rgba(112, 0, 0, .2) 50%, transparent 100%);
+    }
+
+    .bc-cat {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+    }
+
+    .bc-body {
+      padding: 1rem;
+    }
+
+    .bc-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: rgba(229, 201, 153, .6);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bc-title {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .bc-ex {
+      font-size: 11px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .5);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    /* ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ */
+    #testimonials {
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .t-bg-cn {
+      position: absolute;
+      left: -64px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 20rem;
+      font-weight: 700;
+      color: rgba(229, 201, 153, .03);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .t-hdr {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .t-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      background: rgba(229, 201, 153, .08);
+      border: 1px solid rgba(229, 201, 153, .2);
+    }
+
+    .tc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width:768px) {
+      .tc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tc {
+      position: relative;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: all .3s ease;
+    }
+
+    .tc.normal {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(229, 201, 153, .12);
+      border-top: 2px solid rgba(229, 201, 153, .25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    }
+
+    .tc.featured {
+      background: rgba(229, 201, 153, .07);
+      border: 1px solid rgba(229, 201, 153, .35);
+      border-top: 3px solid rgba(229, 201, 153, .7);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+      transform: translateY(-10px);
+    }
+
+    @media (max-width:767px) {
+      .tc.featured {
+        transform: none;
+      }
+    }
+
+    .tc-fb {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #020249;
+      color: #8bc1f0;
+      border: 1px solid rgba(139, 193, 240, .4);
+    }
+
+    .tc-qi {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #020249;
+      margin-bottom: 12px;
+      font-size: 20px;
+      font-family: serif;
+      color: #8bc1f0;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tc-txt {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, .7);
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .tc-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(229, 201, 153, .1);
+    }
+
+    .tc-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .tc-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .tc-course {
+      font-size: 11px;
+      color: rgba(229, 201, 153, .6);
+    }
+
+    .t-nav {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2rem;
+    }
+
+    .dot {
+      height: 8px;
+      border-radius: 4px;
+      border: none;
+      background: rgba(229, 201, 153, .3);
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    .dot.active {
+      background: #020249;
+      width: 24px;
+    }
+
+    .dot:not(.active) {
+      width: 8px;
+    }
+
+    .t-arr {
+      position: absolute;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #020249;
+      border: 1px solid rgba(139, 193, 240, .4);
+      color: #8bc1f0;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    @media (min-width:768px) {
+      .t-arr {
+        display: flex;
+      }
+    }
+
+    .t-arr:hover {
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .t-prev {
+      right: -56px;
+      transform: translateY(-50%);
+    }
+
+    .t-next {
+      left: -56px;
+      transform: translateY(-50%);
+    }
+
+    /* ═══════════════════════════════ CTA ═══════════════════════════════ */
+    #cta {
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #700000 0%, #500000 55%, #161616 100%);
+    }
+
+    .cta-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(229, 201, 153, .08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-wrap {
+      max-width: 896px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cta-h2 {
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .cta-txt {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .65);
+      max-width: 672px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-gold-cta {
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      background: linear-gradient(135deg, #c9a96e, #e5c999);
+      color: #161616;
+      box-shadow: 0 10px 35px rgba(229, 201, 153, .35);
+      transition: all .2s ease;
+    }
+
+    .btn-gold-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 45px rgba(229, 201, 153, .45);
+    }
+
+    .btn-navy-cta {
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      background: #020249;
+      color: #8bc1f0;
+      border: 1px solid rgba(30, 77, 123, .55);
+      transition: all .2s ease;
+    }
+
+    .btn-navy-cta:hover {
+      transform: translateY(-2px);
+      opacity: .9;
+    }
+
+    /* ─── Shared buttons ─── */
+    .btn-prim {
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #020249;
+      color: #e5c999;
+      box-shadow: 0 8px 32px rgba(112, 0, 0, .5);
+      transition: all .2s ease;
+    }
+
+    .btn-prim:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-sec {
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      background: rgb(229, 201, 153);
+      color: rgb(2, 2, 73);
+      border: 1px solid rgb(229, 201, 153);
+      transition: all .2s ease;
+    }
+
+    .btn-sec:hover {
+      opacity: .9;
+      transform: translateY(-2px);
+    }
+
+    .btn-link {
+      background: none;
+      color: #8bc1f0;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity .2s;
+    }
+
+    .btn-link:hover {
+      opacity: .75;
+    }
+
+    .btn-link-g {
+      background: none;
+      color: #e5c999;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity .2s;
+    }
+
+    .btn-link-g:hover {
+      opacity: .75;
+    }
+
+    .btn-more {
+      padding: 12px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid #020249;
+      background: #020249;
+      color: #e5c999;
+      transition: all .2s ease;
+    }
+
+    .btn-more:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #700000;
+      background-image: url('src/imports/3.jpg');
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229, 201, 153, 0.2);
+    }
+
+    /* Top bar */
+    .nb-topbar {
+      background: rgba(30, 0, 0, 0.7);
+      border-bottom: 1px solid rgba(229, 201, 153, 0.1);
+    }
+
+    .nb-topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6px 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(229, 201, 153, 0.75);
+      gap: 12px;
+    }
+
+    .nb-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nb-topbar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nb-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    @media (max-width:640px) {
+      .nb-topbar-right {
+        display: none;
+      }
+    }
+
+    /* Main nav bar */
+    .nb-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Logo */
+    .nb-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      background: none;
+    }
+
+    .nb-logo img {
+      height: 48px;
+      object-fit: contain;
+      filter: brightness(1.05);
+    }
+
+    /* Desktop nav links */
+    .nb-links {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    @media (min-width:1024px) {
+      .nb-links {
+        display: flex;
+      }
+    }
+
+    .nb-link {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
+      background: transparent;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nb-link:hover {
+      color: #e5c999;
+      background: rgba(229, 201, 153, 0.08);
+    }
+
+    .nb-link.active {
+      color: #e5c999;
+      background: rgba(229, 201, 153, 0.1);
+      border-bottom-color: #e5c999;
+    }
+
+    /* Right controls */
+    .nb-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width:1024px) {
+      .nb-controls {
+        display: flex;
+      }
+    }
+
+    /* Language dropdown */
+    .nb-lang-wrap {
+      position: relative;
+    }
+
+    .nb-lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #020249;
+      color: #e5c999;
+      opacity: 0.8;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .nb-lang-btn:hover {
+      opacity: 1;
+    }
+
+    .nb-lang-drop {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      min-width: 130px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      background: #4a0000;
+      border: 1px solid rgba(229, 201, 153, 0.3);
+      z-index: 100;
+    }
+
+    .nb-lang-drop.open {
+      display: block;
+    }
+
+    .nb-lang-item {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 13px;
+      text-align: start;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.15s ease;
+    }
+
+    .nb-lang-item:hover {
+      background: rgba(229, 201, 153, 0.1);
+      color: #e5c999;
+    }
+
+    /* Auth buttons */
+    .btn-login {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #020249;
+      color: #e5c999;
+      opacity: 0.8;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-login:hover {
+      opacity: 1;
+    }
+
+    .btn-register {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #020249;
+      color: #e5c999;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Mobile hamburger */
+    .nb-hamburger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: none;
+      color: #e5c999;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+
+    @media (min-width:1024px) {
+      .nb-hamburger {
+        display: none;
+      }
+    }
+
+    .nb-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #e5c999;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .nb-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nb-hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .nb-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile menu */
+    .nb-mobile {
+      display: none;
+      flex-direction: column;
+      padding: 16px 1rem;
+      border-top: 1px solid rgba(229, 201, 153, 0.1);
+      background: rgba(40, 0, 0, 0.98);
+      gap: 4px;
+    }
+
+    .nb-mobile.open {
+      display: flex;
+    }
+
+    @media (min-width:1024px) {
+      .nb-mobile {
+        display: none !important;
+      }
+    }
+
+    .nb-mob-link {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: start;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .nb-mob-link:hover,
+    .nb-mob-link.active {
+      color: #e5c999;
+      background: rgba(229, 201, 153, 0.1);
+    }
+
+    .nb-mob-divider {
+      height: 1px;
+      background: rgba(229, 201, 153, 0.1);
+      margin: 8px 0;
+    }
+
+    .nb-mob-langs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .nb-mob-lang {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nb-mob-lang.active {
+      background: rgba(229, 201, 153, 0.15);
+      color: #e5c999;
+      border-color: rgba(229, 201, 153, 0.4);
+    }
+
+    .nb-mob-auths {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nb-mob-auths button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    #footer {
+      background: #3a0000;
+      border-top: 1px solid rgba(229, 201, 153, 0.15);
+    }
+
+    .ft-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+
+    .ft-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width:640px) {
+      .ft-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width:1024px) {
+      .ft-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+
+    .ft-logo {
+      height: 56px;
+      object-fit: contain;
+      filter: brightness(1.05);
+      margin-bottom: 1.25rem;
+    }
+
+    .ft-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 1.25rem;
+    }
+
+    .ft-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ft-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(229, 201, 153, 0.1);
+      color: rgba(229, 201, 153, 0.7);
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .ft-social-btn:hover {
+      background: rgba(229, 201, 153, 0.2);
+      color: #e5c999;
+      transform: translateY(-2px);
+    }
+
+    .ft-col-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #e5c999;
+      margin-bottom: 1rem;
+    }
+
+    .ft-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ft-link {
+      font-size: 13px;
+      text-align: start;
+      background: none;
+      color: rgba(255, 255, 255, 0.5);
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+
+    .ft-link:hover {
+      color: #e5c999;
+    }
+
+    .ft-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ft-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .ft-contact-icon {
+      color: #e5c999;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Bottom bar */
+    .ft-bottom {
+      border-top: 1px solid rgba(229, 201, 153, 0.08);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .ft-bottom-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Direction rules */
+    html[dir="ltr"],
+    body[dir="ltr"] {
+      direction: ltr;
+      text-align: left;
+    }
+
+    html[dir="rtl"],
+    body[dir="rtl"] {
+      direction: rtl;
+      text-align: right;
+    }
+
+    html[dir="ltr"] .h-cn {
+      left: auto;
+      right: 32px;
+    }
+
+    /* ══════════════════════════════════════
+       AUTH MODAL & INPUT FIELDS
+    ══════════════════════════════════════ */
+    .input-field {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(229, 201, 153, 0.25);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: rgba(229, 201, 153, 0.6);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .input-field::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    select.input-field {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23e5c999' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+      padding-left: 36px;
+    }
+
+    [dir="ltr"] select.input-field {
+      background-position: right 12px center;
+      padding-left: 16px;
+      padding-right: 36px;
+    }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .auth-overlay.open {
+      display: flex;
+    }
+
+    .auth-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      background: #700000;
+      border: 1px solid rgba(229, 201, 153, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .auth-header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(60, 0, 0, 0.9), rgba(112, 0, 0, 0.8));
+      border-bottom: 1px solid rgba(229, 201, 153, 0.15);
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(229, 201, 153, 0.15);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.5);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      color: #e5c999;
+      background: rgba(229, 201, 153, 0.08);
+      border-bottom-color: #e5c999;
+    }
+
+    .auth-body {
+      padding: 1.5rem;
+    }
+
+    .auth-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: rgba(229, 201, 153, 0.9);
+    }
+
+    .auth-icon-wrap {
+      position: relative;
+    }
+
+    .auth-input-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(229, 201, 153, 0.6);
+      pointer-events: none;
+    }
+
+    [dir="rtl"] .auth-input-icon.right {
+      right: 12px;
+    }
+
+    [dir="ltr"] .auth-input-icon.right {
+      left: 12px;
+    }
+
+    [dir="rtl"] .auth-icon-input {
+      padding-right: 40px;
+    }
+
+    [dir="ltr"] .auth-icon-input {
+      padding-left: 40px;
+    }
+
+    .auth-toggle-pass {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(229, 201, 153, 0.6);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    [dir="rtl"] .auth-toggle-pass {
+      left: 12px;
+    }
+
+    [dir="ltr"] .auth-toggle-pass {
+      right: 12px;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, rgba(112, 0, 0, 0.6), rgb(2, 2, 73));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .auth-submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  NAVBAR                                        -->
+  <!-- ══════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <!-- Top bar -->
+    <div class="nb-topbar">
+      <div class="nb-topbar-inner">
+        <div class="nb-topbar-left">
+          <span class="nb-topbar-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z" />
+            </svg>
+            <span dir="ltr">+966 11 XXX XXXX</span>
+          </span>
+          <span class="nb-topbar-item">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>info@lisanal-sharq.sa</span>
+          </span>
+        </div>
+        <div class="nb-topbar-right">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          الرياض، المملكة العربية السعودية
+        </div>
+      </div>
+    </div>
+
+    <!-- Main bar -->
+    <div class="nb-main">
+      <!-- Logo -->
+      <button class="nb-logo" onclick="window.scrollTo(0,0)">
+        <img src="src/imports/2222222222222222.png" alt="معهد لسان الشرق"
+          onerror="this.onerror=null;this.style.display='none';this.parentNode.querySelector('.nb-logo-fallback').style.display='flex';" />
+        <div class="nb-logo-fallback" style="display:none;align-items:center;gap:8px;">
+          <span class="font-cn" style="font-size:1.6rem;font-weight:700;color:#e5c999;">汉语</span>
+          <span style="font-size:13px;font-weight:700;color:#fff;">لسان الشرق</span>
+        </div>
+      </button>
+
+      <!-- Desktop links -->
+      <div class="nb-links">
+        <button class="nb-link active" onclick="navTo(this,'hero')">الرئيسية</button>
+        <a href="courses.html" class="nb-link">الدورات</a>
+        <button class="nb-link" onclick="navTo(this,'instructors')">المدربون</button>
+        <button class="nb-link">المكتبة</button>
+        <button class="nb-link" onclick="navTo(this,'blog')">المدونة</button>
+        <button class="nb-link">عن الصين</button>
+        <button class="nb-link" onclick="navTo(this,'about')">من نحن</button>
+        <button class="nb-link" onclick="navTo(this,'cta')">تواصل معنا</button>
+      </div>
+
+      <!-- Right controls -->
+      <div class="nb-controls">
+        <!-- Language switcher -->
+        <div class="nb-lang-wrap">
+          <button class="nb-lang-btn" onclick="toggleLangDrop()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="nb-lang-label">🇸🇦 العربية</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9" />
+            </svg>
+          </button>
+          <div class="nb-lang-drop" id="nb-lang-drop">
+            <button class="nb-lang-item" onclick="selectLang('ar','🇸🇦 العربية')">🇸🇦 <span>العربية</span></button>
+            <button class="nb-lang-item" onclick="selectLang('en','🇺🇸 English')">🇺🇸 <span>English</span></button>
+            <button class="nb-lang-item" onclick="selectLang('zh','🇨🇳 中文')">🇨🇳 <span>中文</span></button>
+          </div>
+        </div>
+        <!-- Auth -->
+        <button class="btn-login" onclick="openAuthModal('login')">تسجيل الدخول</button>
+        <button class="btn-register" onclick="openAuthModal('register')">سجّل الآن</button>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="nb-hamburger" id="nb-hamburger" onclick="toggleMobile()" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="nb-mobile" id="nb-mobile">
+      <button class="nb-mob-link active" onclick="navToMob('hero')">الرئيسية</button>
+      <a href="courses.html" class="nb-mob-link">الدورات</a>
+      <button class="nb-mob-link" onclick="navToMob('instructors')">المدربون</button>
+      <button class="nb-mob-link">المكتبة</button>
+      <button class="nb-mob-link" onclick="navToMob('blog')">المدونة</button>
+      <button class="nb-mob-link">عن الصين</button>
+      <button class="nb-mob-link" onclick="navToMob('about')">من نحن</button>
+      <button class="nb-mob-link" onclick="navToMob('cta')">تواصل معنا</button>
+      <div class="nb-mob-divider"></div>
+      <div class="nb-mob-langs">
+        <button class="nb-mob-lang active" data-lang="ar" onclick="selectMobLang(this,'ar','🇸🇦 العربية')">🇸🇦
+          عربي</button>
+        <button class="nb-mob-lang" data-lang="en" onclick="selectMobLang(this,'en','🇺🇸 English')">🇺🇸 EN</button>
+        <button class="nb-mob-lang" data-lang="zh" onclick="selectMobLang(this,'zh','🇨🇳 中文')">🇨🇳 中文</button>
+      </div>
+      <div class="nb-mob-auths">
+        <button onclick="openAuthModal('login'); toggleMobile();"
+          style="background:#020249;color:#e5c999;opacity:.8;">تسجيل الدخول</button>
+        <button onclick="openAuthModal('register'); toggleMobile();" style="background:#020249;color:#e5c999;">سجّل
+          الآن</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  AUTH MODAL                                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="auth-overlay" id="auth-overlay" onclick="if(event.target===this) closeAuthModal()">
+    <div class="auth-card" onclick="event.stopPropagation()">
+      <!-- Header -->
+      <div class="auth-header">
+        <div>
+          <h2 id="auth-modal-title" style="font-size:1.25rem;font-weight:700;color:#e5c999;">تسجيل الدخول</h2>
+          <p id="auth-modal-subtitle" style="font-size:11px;margin-top:4px;color:rgba(229,201,153,0.7);display:none;">
+            الخطوة 1 من 2</p>
+        </div>
+        <button onclick="closeAuthModal()"
+          style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(229,201,153,0.1);color:#e5c999;border:none;cursor:pointer;"
+          aria-label="إغلاق">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">تسجيل الدخول</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">إنشاء حساب جديد</button>
+      </div>
+
+      <!-- Body -->
+      <div class="auth-body">
+        <!-- Login Form -->
+        <form id="form-login" onsubmit="handleAuthSubmit(event, 'login')"
+          style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <label class="auth-label">البريد الإلكتروني</label>
+            <div class="auth-icon-wrap">
+              <input type="email" class="input-field auth-icon-input" placeholder="example@email.com" required
+                dir="ltr" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <label class="auth-label">كلمة المرور</label>
+            <div class="auth-icon-wrap">
+              <input type="password" id="login-pass-input" class="input-field auth-icon-input" placeholder="••••••••"
+                required dir="ltr" style="padding-left:40px;padding-right:40px;" />
+              <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <button type="button" class="auth-toggle-pass" onclick="togglePassVisibility('login-pass-input', this)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-submit-btn">تسجيل الدخول</button>
+
+          <p style="text-align:center;font-size:12px;margin-top:8px;">
+            <button type="button" onclick="switchAuthMode('register')"
+              style="color:#e5c999;text-decoration:underline;background:none;border:none;cursor:pointer;">ليس لديك حساب؟
+              سجل الآن</button>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" onsubmit="handleAuthSubmit(event, 'register')"
+          style="display:none;flex-direction:column;gap:16px;">
+          <!-- Step 1 -->
+          <div id="reg-step-1" style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <label class="auth-label">رقم الهوية / الإقامة *</label>
+              <div class="auth-icon-wrap">
+                <input type="text" class="input-field auth-icon-input" placeholder="1234567890" required dir="ltr" />
+                <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                  <line x1="1" y1="10" x2="23" y2="10" />
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label class="auth-label">الاسم الرباعي (بالعربية) *</label>
+              <div class="auth-icon-wrap">
+                <input type="text" class="input-field auth-icon-input" placeholder="الاسم الأول الثاني الثالث الرابع"
+                  required />
+                <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label class="auth-label">الجنس *</label>
+              <div style="display:flex;gap:12px;">
+                <button type="button" id="gender-male" onclick="setGender('male')"
+                  style="flex:1;padding:10px;border-radius:8px;font-size:13px;font-weight:500;background:rgba(229,201,153,0.2);color:#e5c999;border:1px solid #e5c999;cursor:pointer;">ذكر</button>
+                <button type="button" id="gender-female" onclick="setGender('female')"
+                  style="flex:1;padding:10px;border-radius:8px;font-size:13px;font-weight:500;background:rgba(0,0,0,0.2);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.1);cursor:pointer;">أنثى</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="auth-label">رقم الجوال *</label>
+              <div class="auth-icon-wrap">
+                <input type="tel" class="input-field auth-icon-input" placeholder="05XXXXXXXX" required dir="ltr" />
+                <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z" />
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label class="auth-label">المدينة *</label>
+              <select class="input-field select-field" required>
+                <option value="">-- اختر المدينة --</option>
+                <option value="الرياض">الرياض</option>
+                <option value="جدة">جدة</option>
+                <option value="مكة المكرمة">مكة المكرمة</option>
+                <option value="المدينة المنورة">المدينة المنورة</option>
+                <option value="الدمام">الدمام</option>
+                <option value="أبها">أبها</option>
+                <option value="تبوك">تبوك</option>
+                <option value="القصيم">القصيم</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="reg-step-2" style="display:none;flex-direction:column;gap:16px;">
+            <div>
+              <label class="auth-label">البريد الإلكتروني *</label>
+              <div class="auth-icon-wrap">
+                <input type="email" class="input-field auth-icon-input" placeholder="example@email.com" required
+                  dir="ltr" />
+                <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label class="auth-label">كلمة المرور *</label>
+              <div class="auth-icon-wrap">
+                <input type="password" id="reg-pass-input" class="input-field auth-icon-input" placeholder="••••••••"
+                  required dir="ltr" style="padding-left:40px;padding-right:40px;" />
+                <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <button type="button" class="auth-toggle-pass" onclick="togglePassVisibility('reg-pass-input', this)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="auth-label">تأكيد كلمة المرور *</label>
+              <div class="auth-icon-wrap">
+                <input type="password" class="input-field auth-icon-input" placeholder="••••••••" required dir="ltr" />
+                <svg class="auth-input-icon right" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <button type="button" id="reg-prev-btn" onclick="setRegStep(1)"
+              style="display:none;flex:1;padding:12px;border-radius:12px;font-weight:500;font-size:14px;border:1px solid rgba(229,201,153,0.4);color:#e5c999;background:rgba(0,0,0,0.1);cursor:pointer;">السابق</button>
+            <button type="submit" id="reg-submit-btn" class="auth-submit-btn"
+              style="flex:1;margin-top:0;">التالي</button>
+          </div>
+
+          <p style="text-align:center;font-size:12px;margin-top:8px;">
+            <button type="button" onclick="switchAuthMode('login')"
+              style="color:#e5c999;text-decoration:underline;background:none;border:none;cursor:pointer;">لديك حساب
+              بالفعل؟ سجل الدخول</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero" style="padding-top: 100px;">
+    <div class="h-bg"></div>
+    <div class="h-ov"></div>
+    <div class="h-orb"></div>
+    <div class="h-cn">汉</div>
+
+    <div class="h-content">
+      <div class="wrap">
+        <div class="h-grid">
+
+          <!-- Text -->
+          <div>
+            <div class="h-card afu">
+              <div class="h-badge">
+                <span class="h-dot"></span>
+                <span style="font-size:12px;font-weight:500;color:#e5c999;">المنصة التعليمية السعودية المتخصصة في
+                  الصينية</span>
+                <span class="font-cn" style="font-size:12px;color:rgba(229,201,153,.6);">汉语平台</span>
+              </div>
+              <h1 class="h-h1 afu d1">
+                <span style="color:#fff;">ابدأ رحلتك في </span><br />
+                <span class="gold-animated">تعلم اللغة الصينية</span>
+              </h1>
+              <p class="h-sub afu d2">
+                انضم إلى أكثر من 3,500 متدرب سعودي يتعلمون الصينية مع نخبة من المدربين المعتمدين. دورات HSK معتمدة،
+                تعليم حضوري وإلكتروني، وشهادات معتمدة.
+              </p>
+              <div class="h-ctas afu d3">
+                <button class="btn-prim" onclick="openAuthModal('register')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#e5c999">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                  سجّل الآن مجاناً
+                </button>
+                <button class="btn-sec">استعرض الدورات</button>
+              </div>
+              <div class="h-stats afu d4">
+                <div class="text-center">
+                  <div class="h-stat-v">+3,500</div>
+                  <div class="h-stat-l">متدرب</div>
+                </div>
+                <div class="text-center">
+                  <div class="h-stat-v">+24</div>
+                  <div class="h-stat-l">دورة</div>
+                </div>
+                <div class="text-center">
+                  <div class="h-stat-v">+12</div>
+                  <div class="h-stat-l">مدرب</div>
+                </div>
+                <div class="text-center">
+                  <div class="h-stat-v">98%</div>
+                  <div class="h-stat-l">رضا المتدربين</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video -->
+          <div class="h-vid-panel">
+            <div class="h-vid-wrap">
+              <video src="src/imports/introdation.mp4" autoplay muted loop playsinline></video>
+              <div class="h-vid-ov"></div>
+              <div class="h-vid-ib"></div>
+            </div>
+            <div class="h-float-card">
+              <div class="font-cn" style="font-size:2.5rem;font-weight:700;color:#e5c999;margin-bottom:4px;">汉语</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.55);">اكتشف رحلتك مع اللغة الصينية</div>
+            </div>
+            <div class="h-live">
+              <span
+                style="width:8px;height:8px;border-radius:50%;background:#e5c999;animation:pulse 2s ease-in-out infinite;display:block;flex-shrink:0;"></span>
+              <span style="font-size:12px;font-weight:700;color:#e5c999;">تجربة حقيقية</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-ind">
+      <div class="scroll-mouse">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section id="about" class="bg-pattern">
+    <div class="wrap">
+      <div class="ab-grid">
+        <!-- Text -->
+        <div>
+          <div class="slabel">
+            <div class="slabel-line"></div><span class="slabel-text">من نحن</span>
+          </div>
+          <h2
+            style="font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;color:#fff;margin-bottom:1.5rem;line-height:1.3;">
+            منصة معهد لسان الشرق للغة الصينية<br />
+            <span class="gold-gradient">بوابتك إلى الصين</span>
+          </h2>
+          <p style="font-size:13px;line-height:1.9;color:rgba(255,255,255,.6);margin-bottom:1.5rem;">
+            هان يوي هي أول منصة تعليمية سعودية متخصصة بشكل كامل في تعليم اللغة الصينية (الماندرين)، تأسست لتلبية الطلب
+            المتزايد على الكفاءات اللغوية الصينية في المملكة العربية السعودية في ظل الشراكة الاستراتيجية المتنامية بين
+            البلدين.
+          </p>
+          <div class="ab-mvg">
+            <div class="ab-mvg-card">
+              <div class="sdiv-sm"></div>
+              <div style="padding:1rem;">
+                <h4 style="font-weight:700;font-size:13px;color:#e5c999;margin-bottom:8px;">رسالتنا</h4>
+                <p style="font-size:11px;line-height:1.7;color:rgba(255,255,255,.5);">نشر اللغة الصينية وتمكين السعوديين
+                  من التواصل مع الحضارة الصينية</p>
+              </div>
+              <div class="sdiv-sm"></div>
+            </div>
+            <div class="ab-mvg-card">
+              <div class="sdiv-sm"></div>
+              <div style="padding:1rem;">
+                <h4 style="font-weight:700;font-size:13px;color:#e5c999;margin-bottom:8px;">رؤيتنا</h4>
+                <p style="font-size:11px;line-height:1.7;color:rgba(255,255,255,.5);">أن نكون المنصة العربية الأولى في
+                  تعليم اللغة الصينية بحلول 2030</p>
+              </div>
+              <div class="sdiv-sm"></div>
+            </div>
+            <div class="ab-mvg-card">
+              <div class="sdiv-sm"></div>
+              <div style="padding:1rem;">
+                <h4 style="font-weight:700;font-size:13px;color:#e5c999;margin-bottom:8px;">أهدافنا</h4>
+                <p style="font-size:11px;line-height:1.7;color:rgba(255,255,255,.5);">تدريب 10,000 متدرب وإنتاج 50+
+                  مندورة معتمدة بحلول 2027</p>
+              </div>
+              <div class="sdiv-sm"></div>
+            </div>
+          </div>
+          <button class="btn-link">
+            <span>اعرف المزيد عنا</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15,18 9,12 15,6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Images collage -->
+        <div class="ab-imgs">
+          <div class="ab-col">
+            <div class="ab-frame"><img
+                src="https://images.unsplash.com/photo-1636202339022-7d67f7447e3a?w=400&h=300&fit=crop&auto=format"
+                alt="فصل دراسي" loading="lazy" /></div>
+            <div class="ab-stat" style="flex:1;">
+              <div class="font-cn" style="font-size:2.5rem;font-weight:700;color:#e5c999;margin-bottom:8px;">你好</div>
+              <div style="font-size:12px;color:rgba(229,201,153,.7);">Nǐ hǎo - مرحباً</div>
+            </div>
+          </div>
+          <div class="ab-col ab-col-off">
+            <div class="ab-stat">
+              <div style="font-size:2rem;font-weight:900;color:#e5c999;">98%</div>
+              <div style="font-size:12px;margin-top:4px;color:rgba(229,201,153,.7);">نسبة رضا المتدربين</div>
+            </div>
+            <div class="ab-frame" style="flex:1;height:auto;"><img
+                src="https://images.unsplash.com/photo-1675298756751-61fd771e498d?w=400&h=300&fit=crop&auto=format"
+                alt="حروف صينية" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ COURSES ═══════════════ -->
+  <section id="courses" class="bg-dark-red">
+    <div class="wrap">
+      <div class="shf">
+        <div>
+          <div class="slabel">
+            <div class="slabel-line"></div><span class="slabel-text">الدورات</span>
+          </div>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;color:rgb(229,201,153);">دوراتنا التدريبية</h2>
+        </div>
+        <button class="btn-link">
+          <span>عرض الكل</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6" />
+          </svg>
+        </button>
+      </div>
+      <div class="cc-grid" id="cc-grid"></div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button class="btn-more">عرض المزيد من الدورات</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ INSTRUCTORS ═══════════════ -->
+  <section id="instructors" class="bg-pattern">
+    <div class="wrap">
+      <div class="shf">
+        <div>
+          <div class="slabel">
+            <div class="slabel-line"></div><span class="slabel-text">المدربون</span>
+          </div>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;color:rgb(229,201,153);">نخبة من المدربين
+            المتخصصين</h2>
+        </div>
+        <button class="btn-link">
+          <span>عرض الكل</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6" />
+          </svg>
+        </button>
+      </div>
+      <div class="ic-grid" id="ic-grid"></div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ BLOG ═══════════════ -->
+  <section id="blog" class="bg-dark-red">
+    <div class="wrap">
+      <div class="shf">
+        <div>
+          <div class="slabel">
+            <div class="slabel-line"></div><span class="slabel-text">المدونة</span>
+          </div>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;color:rgb(229,201,153);">أحدث المقالات والأخبار
+          </h2>
+        </div>
+        <button class="btn-link-g">
+          <span>عرض الكل</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6" />
+          </svg>
+        </button>
+      </div>
+      <div class="bc-grid" id="bc-grid"></div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+  <section id="testimonials" class="bg-pattern">
+    <div class="t-bg-cn">好</div>
+    <div class="wrap" style="position:relative;z-index:10;">
+      <div class="t-hdr">
+        <div class="t-badge">
+          <span style="width:6px;height:6px;border-radius:50%;background:#020249;display:block;flex-shrink:0;"></span>
+          <span class="font-cn" style="font-size:14px;color:#e5c999;">学员评价</span>
+          <span style="font-size:12px;color:rgba(229,201,153,.7);">آراء متدربينا</span>
+        </div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;color:#fff;">ماذا يقول متدربونا؟</h2>
+      </div>
+      <div style="position:relative;">
+        <div class="tc-grid" id="tc-grid"></div>
+        <button class="t-arr t-prev" onclick="tPrev()" aria-label="السابق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6" />
+          </svg>
+        </button>
+        <button class="t-arr t-next" onclick="tNext()" aria-label="التالي">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6" />
+          </svg>
+        </button>
+      </div>
+      <div class="t-nav" id="t-dots"></div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ CTA ═══════════════ -->
+  <section id="cta">
+    <div class="cta-glow"></div>
+    <div class="wrap">
+      <div class="cta-wrap">
+        <div class="font-cn" style="font-size:18px;margin-bottom:12px;color:rgba(229,201,153,.7);">开始您的旅程</div>
+        <h2 class="cta-h2">هل أنت مستعد للبدء؟</h2>
+        <p class="cta-txt">انضم إلى آلاف المتدربين السعوديين الذين اختاروا هان يوي بوابةً لتعلم اللغة الصينية وفتح آفاق
+          مهنية جديدة</p>
+        <div class="cta-btns">
+          <button class="btn-gold-cta" onclick="openAuthModal('register')">سجل مجاناً الآن</button>
+          <button class="btn-navy-cta">استعرض الدورات</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sdiv"></div>
+
+  <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+  <script>
+    /* ── Data ── */
+    const courses = [
+      { id: 'hsk1', num: 'CHN-001', name: 'اللغة الصينية - المستوى الأول (HSK 1)', desc: 'دورة شاملة للمبتدئين تعلمك أساسيات اللغة الصينية من نطق وكتابة وقراءة، مع التركيز على الحياة اليومية والتواصل البسيط', type: 'presence', h: 20, d: 10, en: 18, cap: 25, img: 'https://images.unsplash.com/photo-1607703122153-a168e45aafb7?w=600&h=400&fit=crop&auto=format', price: 1200, rat: 4.8 },
+      { id: 'hsk2', num: 'CHN-002', name: 'اللغة الصينية - المستوى الثاني (HSK 2)', desc: 'دورة للمستوى المبتدئ المتقدم تبني على أساس HSK 1 وتوسع مفرداتك وقدرتك على التواصل في مواقف أكثر تنوعاً', type: 'blended', h: 25, d: 12, en: 15, cap: 20, img: 'https://images.unsplash.com/photo-1636202339022-7d67f7447e3a?w=600&h=400&fit=crop&auto=format', price: 1400, rat: 4.7 },
+      { id: 'hsk3', num: 'CHN-003', name: 'اللغة الصينية - المستوى الثالث (HSK 3)', desc: 'دورة للمستوى المتوسط تمكنك من التواصل بثقة في معظم المواقف اليومية والمهنية، مع توسع كبير في الثروة اللغوية', type: 'online-sync', h: 30, d: 15, en: 12, cap: 18, img: 'https://images.unsplash.com/photo-1675298756751-61fd771e498d?w=600&h=400&fit=crop&auto=format', price: 1600, rat: 4.9 },
+      { id: 'biz', num: 'CHN-004', name: 'الصينية للأعمال والتجارة', desc: 'دورة متخصصة لمحترفي الأعمال تغطي المصطلحات التجارية والتفاوض وإدارة الاجتماعات باللغة الصينية', type: 'online-sync', h: 35, d: 18, en: 10, cap: 15, img: 'https://images.unsplash.com/photo-1518982074995-47ce824cea56?w=600&h=400&fit=crop&auto=format', price: 2000, rat: 4.8 },
+      { id: 'travel', num: 'CHN-005', name: 'الصينية للسفر والسياحة', desc: 'دورة مكثفة للمسافرين إلى الصين تغطي العبارات الأساسية للتنقل والإقامة والتسوق والطوارئ', type: 'online-async', h: 15, d: 7, en: 22, cap: 30, img: 'https://images.unsplash.com/photo-1593421631177-c15a03f99299?w=600&h=400&fit=crop&auto=format', price: 900, rat: 4.6 },
+      { id: 'cal', num: 'CHN-006', name: 'فن الخط الصيني', desc: 'دورة فنية رائعة تعلمك أصول وجماليات الخط الصيني التقليدي مع تقنيات الرسم بالفرشاة', type: 'presence', h: 18, d: 9, en: 8, cap: 12, img: 'https://images.unsplash.com/photo-1627242412929-9addcd5599fe?w=600&h=400&fit=crop&auto=format', price: 1100, rat: 4.9 },
+    ];
+
+    const typeMap = { presence: { l: 'حضوري' }, 'online-sync': { l: 'إلكتروني متزامن' }, 'online-async': { l: 'إلكتروني ذاتي' }, blended: { l: 'مدمج' } };
+
+    const instructors = [
+      { name: 'د. ليلى الزهراني', title: 'متخصصة في اختبارات HSK والتعليم التفاعلي', photo: 'https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=400&h=400&fit=crop&auto=format', sc: 847, cc: 2, rat: 4.9, sp: ['اختبارات HSK', 'تعليم المبتدئين'] },
+      { name: 'أ. محمد العمري', title: 'خبير الصينية للأعمال والمصطلحات التجارية', photo: 'https://images.unsplash.com/photo-1664382951771-40432ecc81bd?w=400&h=400&fit=crop&auto=format', sc: 534, cc: 1, rat: 4.8, sp: ['الصينية التجارية', 'الترجمة والتفسير'] },
+      { name: 'وانغ فانغ', title: 'مدرسة صينية أصيلة متخصصة في التعليم للعرب', photo: 'https://images.unsplash.com/photo-1573496800808-56566a492b63?w=400&h=400&fit=crop&auto=format', sc: 1203, cc: 2, rat: 4.9, sp: ['المستوى المتوسط', 'الصينية للسياحة'] },
+      { name: 'د. فاطمة القحطاني', title: 'باحثة في الحضارة الصينية والدراسات الثقافية', photo: 'https://images.unsplash.com/photo-1664382951821-8151535191e5?w=400&h=400&fit=crop&auto=format', sc: 678, cc: 2, rat: 4.8, sp: ['الثقافة الصينية', 'فنون الخط الصيني'] },
+      { name: 'أ. أحمد السعيد', title: 'متخصص في صوتيات الماندرين والنطق الاحترافي', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&auto=format', sc: 425, cc: 1, rat: 4.7, sp: ['صوتيات الماندرين', 'نطق النبرات الأربع'] },
+    ];
+
+    const blogs = [
+      { title: 'كيف تتعلم 100 كلمة صينية في أسبوع واحد؟', exc: 'اكتشف الطرق العلمية المثبتة لحفظ المفردات الصينية بشكل أسرع وأكثر ثباتاً في الذاكرة', img: 'https://images.unsplash.com/photo-1607703122153-a168e45aafb7?w=800&h=500&fit=crop&auto=format', author: 'د. ليلى الزهراني', date: '2025-01-15', cat: 'نصائح تعليمية', min: 5 },
+      { title: 'أهمية اللغة الصينية في عالم الأعمال السعودي', exc: 'في ظل الشراكة الاستراتيجية السعودية الصينية، يصبح تعلم الصينية استثماراً ذكياً للمهنيين', img: 'https://images.unsplash.com/photo-1518982074995-47ce824cea56?w=800&h=500&fit=crop&auto=format', author: 'أ. محمد العمري', date: '2025-01-08', cat: 'أعمال وتجارة', min: 7 },
+      { title: 'السنة الصينية الجديدة: دليلك الكامل للاحتفالات', exc: 'استكشف تقاليد وطقوس الاحتفال بالسنة القمرية الصينية وكيف يحتفل بها الصينيون حول العالم', img: 'https://images.unsplash.com/photo-1593421631177-c15a03f99299?w=800&h=500&fit=crop&auto=format', author: 'د. فاطمة القحطاني', date: '2025-01-20', cat: 'ثقافة صينية', min: 6 },
+    ];
+
+    const testimonials = [
+      { name: 'خالد المنصور', course: 'اللغة الصينية - المستوى الأول', rat: 5, text: 'منصة رائعة جداً! التعليم واضح ومنظم، والمدربون متميزون. استطعت اجتياز اختبار HSK 1 من أول محاولة بفضل هذه الدورة.', av: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&auto=format' },
+      { name: 'سارة الحربي', course: 'الصينية للأعمال', rat: 5, text: 'الدورة التجارية كانت تحولاً حقيقياً في مسيرتي المهنية. أصبحت قادرة على التفاوض مع الشركاء الصينيين مباشرة دون ترجمة.', av: 'https://images.unsplash.com/photo-1544168190-79c17527004f?w=100&h=100&fit=crop&auto=format' },
+      { name: 'عبدالله الغامدي', course: 'الصينية للسفر', rat: 5, text: 'سافرت إلى الصين بعد إتمام الدورة وكانت تجربة لا تُنسى! استطعت التواصل مع الناس والتنقل باستقلالية. شكراً منصة هان يوي!', av: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&auto=format' },
+      { name: 'نورا السبيعي', course: 'الخط الصيني', rat: 5, text: 'لم أتوقع أن أحب الخط الصيني بهذا الشكل! الدكتورة فاطمة مدرسة رائعة ومتحمسة جداً. أصبح هذا هوايتي المفضلة.', av: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&auto=format' },
+      { name: 'فيصل القرني', course: 'نطق الماندرين', rat: 4, text: 'دورة ممتازة للتركيز على النطق. كنت أعاني من النبرات الأربع كثيراً، والآن أصبحت أفضل بكثير بفضل المنهجية الممتازة للأستاذ أحمد.', av: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&auto=format' },
+    ];
+
+    /* ── Helpers ── */
+    function stars(r) {
+      return [1, 2, 3, 4, 5].map(i => {
+        const f = i <= Math.round(r);
+        return `<svg width="12" height="12" viewBox="0 0 24 24" fill="${f ? '#e5c999' : 'none'}" stroke="${f ? '#e5c999' : 'rgba(229,201,153,.3)'}" stroke-width="1.5"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>`;
+      }).join('');
+    }
+
+    /* ── Render Courses ── */
+    function renderCourses() {
+      document.getElementById('cc-grid').innerHTML = courses.map(c => {
+        const t = typeMap[c.type] || { l: c.type };
+        const fp = Math.round((c.en / c.cap) * 100);
+        return `
+    <div class="cc">
+      <div class="cc-img">
+        <img src="${c.img}" alt="${c.name}" loading="lazy"/>
+        <div class="cc-img-ov"></div>
+        <div class="cc-type"><span class="badge" style="background:#020249;color:#fff;opacity:.9;">${t.l}</span></div>
+        <div class="cc-rat"><div class="stars">${stars(c.rat)}</div><span style="font-size:11px;font-weight:500;color:#e5c999;">${c.rat}</span></div>
+      </div>
+      <div class="cc-body">
+        <div><span class="cc-num">${c.num}</span></div>
+        <h3 class="cc-name">${c.name}</h3>
+        <p class="cc-desc">${c.desc}</p>
+        <div class="cc-meta">
+          <span class="cc-mi">
+            <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="#e5c999" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>${c.h} ساعة
+          </span>
+          <span class="cc-mi">
+            <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="#e5c999" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>${c.en}/${c.cap}
+          </span>
+          <span class="cc-mi">
+            <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="#e5c999" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${c.d} يوم
+          </span>
+        </div>
+        <div><div class="cc-cap"><span>المسجلون: ${c.en}</span><span>${fp}%</span></div><div class="pbar"><div class="pfill" style="width:${fp}%"></div></div></div>
+        <div class="cc-foot">
+          <div class="cc-price">${c.price.toLocaleString('ar-SA')} ر.س</div>
+          <div class="cc-acts"><button class="btn-og">التفاصيل</button><button class="btn-ns">سجّل الآن</button></div>
+        </div>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    /* ── Render Instructors ── */
+    function renderInstructors() {
+      document.getElementById('ic-grid').innerHTML = instructors.map(inst => `
+    <div class="ic">
+      <div class="ic-pw">
+        <img class="ic-ph" src="${inst.photo}" alt="${inst.name}" loading="lazy"/>
+        <div class="ic-aw"><svg width="11" height="11" viewBox="0 0 24 24" fill="#e5c999"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      </div>
+      <div>
+        <div class="ic-name">${inst.name}</div>
+        <div class="ic-title">${inst.title}</div>
+      </div>
+      <div class="ic-stats">
+        <div class="text-center"><div class="ic-sv">${inst.sc.toLocaleString()}</div><div>متدرب</div></div>
+        <div class="text-center"><div class="ic-sv">${inst.cc}</div><div>دورة</div></div>
+        <div class="text-center"><div class="ic-sv">${inst.rat}</div><div>تقييم</div></div>
+      </div>
+      <div class="ic-tags">${inst.sp.slice(0, 2).map(s => `<span class="ic-tag">${s}</span>`).join('')}</div>
+      <button class="ic-btn">عرض الملف الشخصي</button>
+    </div>`
+      ).join('');
+    }
+
+    /* ── Render Blog ── */
+    function renderBlog() {
+      document.getElementById('bc-grid').innerHTML = blogs.map(b => `
+    <div class="bc">
+      <div class="bc-img">
+        <img src="${b.img}" alt="${b.title}" loading="lazy"/>
+        <div class="bc-img-ov"></div>
+        <div class="bc-cat"><span class="badge" style="background:#020249;color:#fff;">${b.cat}</span></div>
+      </div>
+      <div class="bc-body">
+        <div class="bc-meta"><span>${b.author}</span><span>•</span><span>${b.date}</span><span>•</span><span>${b.min} دقائق</span></div>
+        <h3 class="bc-title">${b.title}</h3>
+        <p class="bc-ex">${b.exc}</p>
+        <button class="btn-link-g">اقرأ المزيد <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg></button>
+      </div>
+    </div>`
+      ).join('');
+    }
+
+    /* ── Testimonials ── */
+    const CPV = 3;
+    let tPage = 0;
+    const tTotal = Math.ceil(testimonials.length / CPV);
+
+    function renderTestimonials() {
+      const cur = testimonials.slice(tPage * CPV, tPage * CPV + CPV);
+      document.getElementById('tc-grid').innerHTML = cur.map((t, i) => {
+        const f = i === 1 && cur.length === 3;
+        return `
+    <div class="tc ${f ? 'featured' : 'normal'}">
+      ${f ? '<div class="tc-fb">الأكثر تميزاً</div>' : ''}
+      <div class="tc-qi">"</div>
+      <p class="tc-txt">${t.text}</p>
+      <div class="tc-foot">
+        <img class="tc-av" src="${t.av}" alt="${t.name}" style="border:2px solid ${f ? '#020249' : 'rgba(229,201,153,.4)'};" loading="lazy"/>
+        <div style="flex:1;min-width:0;"><div class="tc-name">${t.name}</div><div class="tc-course">${t.course}</div></div>
+        <div class="stars">${stars(t.rat)}</div>
+      </div>
+    </div>`;
+      }).join('');
+
+      document.getElementById('t-dots').innerHTML = Array.from({ length: tTotal }, (_, i) =>
+        `<button class="dot ${i === tPage ? 'active' : ''}" onclick="tGo(${i})"></button>`
+      ).join('');
+    }
+
+    function tPrev() { tPage = tPage > 0 ? tPage - 1 : tTotal - 1; renderTestimonials(); }
+    function tNext() { tPage = tPage < tTotal - 1 ? tPage + 1 : 0; renderTestimonials(); }
+    function tGo(p) { tPage = p; renderTestimonials(); }
+
+    /* ── Init ── */
+    renderCourses();
+    renderInstructors();
+    renderBlog();
+    renderTestimonials();
+    /* ── Navbar & Language JS ── */
+    function setLanguage(code, label) {
+      const dir = (code === 'ar') ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+      document.documentElement.setAttribute('lang', code);
+      document.body.setAttribute('dir', dir);
+
+      if (code === 'ar') {
+        document.body.classList.remove('lang-en', 'lang-zh');
+        document.body.classList.add('lang-ar');
+      } else if (code === 'en') {
+        document.body.classList.remove('lang-ar', 'lang-zh');
+        document.body.classList.add('lang-en');
+      } else {
+        document.body.classList.remove('lang-ar', 'lang-en');
+        document.body.classList.add('lang-zh');
+      }
+
+      if (label) {
+        document.getElementById('nb-lang-label').textContent = label;
+      }
+
+      document.querySelectorAll('.nb-mob-lang').forEach(b => {
+        if (b.getAttribute('data-lang') === code) {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      });
+    }
+
+    function toggleMobile() {
+      const m = document.getElementById('nb-mobile');
+      const h = document.getElementById('nb-hamburger');
+      m.classList.toggle('open');
+      h.classList.toggle('open');
+    }
+    function toggleLangDrop() {
+      document.getElementById('nb-lang-drop').classList.toggle('open');
+    }
+    function selectLang(code, label) {
+      setLanguage(code, label);
+      document.getElementById('nb-lang-drop').classList.remove('open');
+    }
+    function selectMobLang(btn, code, label) {
+      setLanguage(code, label);
+    }
+    function navTo(btn, id) {
+      document.querySelectorAll('.nb-link').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById(id);
+      if (el) { const navH = document.getElementById('navbar').offsetHeight; window.scrollTo({ top: el.offsetTop - navH, behavior: 'smooth' }); }
+    }
+    function navToMob(id) {
+      document.getElementById('nb-mobile').classList.remove('open');
+      document.getElementById('nb-hamburger').classList.remove('open');
+      const el = document.getElementById(id);
+      if (el) { const navH = document.getElementById('navbar').offsetHeight; window.scrollTo({ top: el.offsetTop - navH, behavior: 'smooth' }); }
+    }
+    // Close lang dropdown on outside click
+    document.addEventListener('click', e => {
+      const wrap = document.querySelector('.nb-lang-wrap');
+      if (wrap && !wrap.contains(e.target)) document.getElementById('nb-lang-drop').classList.remove('open');
+    });
+    // Offset hero for fixed navbar
+    window.addEventListener('load', () => {
+      const nb = document.getElementById('navbar');
+      if (nb) document.getElementById('hero').style.paddingTop = nb.offsetHeight + 'px';
+    });
+
+    /* ── Auth Modal JS ── */
+    let currentAuthMode = 'login';
+    let currentRegStep = 1;
+    let currentGender = 'male';
+
+    function openAuthModal(mode = 'login') {
+      currentAuthMode = mode;
+      currentRegStep = 1;
+      updateAuthUI();
+      document.getElementById('auth-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      currentRegStep = 1;
+      updateAuthUI();
+    }
+
+    function setRegStep(step) {
+      currentRegStep = step;
+      updateAuthUI();
+    }
+
+    function setGender(g) {
+      currentGender = g;
+      const m = document.getElementById('gender-male');
+      const f = document.getElementById('gender-female');
+      if (g === 'male') {
+        m.style.background = 'rgba(229,201,153,0.2)'; m.style.color = '#e5c999'; m.style.borderColor = '#e5c999';
+        f.style.background = 'rgba(0,0,0,0.2)'; f.style.color = 'rgba(255,255,255,0.6)'; f.style.borderColor = 'rgba(255,255,255,0.1)';
+      } else {
+        f.style.background = 'rgba(229,201,153,0.2)'; f.style.color = '#e5c999'; f.style.borderColor = '#e5c999';
+        m.style.background = 'rgba(0,0,0,0.2)'; m.style.color = 'rgba(255,255,255,0.6)'; m.style.borderColor = 'rgba(255,255,255,0.1)';
+      }
+    }
+
+    function togglePassVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+      } else {
+        inp.type = 'password';
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      }
+    }
+
+    function updateAuthUI() {
+      const isLogin = currentAuthMode === 'login';
+      document.getElementById('auth-modal-title').textContent = isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+
+      const sub = document.getElementById('auth-modal-subtitle');
+      if (!isLogin) {
+        sub.style.display = 'block';
+        sub.textContent = `الخطوة ${currentRegStep} من 2`;
+      } else {
+        sub.style.display = 'none';
+      }
+
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-register').classList.toggle('active', !isLogin);
+
+      document.getElementById('form-login').style.display = isLogin ? 'flex' : 'none';
+      document.getElementById('form-register').style.display = !isLogin ? 'flex' : 'none';
+
+      if (!isLogin) {
+        const s1 = currentRegStep === 1;
+        document.getElementById('reg-step-1').style.display = s1 ? 'flex' : 'none';
+        document.getElementById('reg-step-2').style.display = !s1 ? 'flex' : 'none';
+        document.getElementById('reg-prev-btn').style.display = !s1 ? 'block' : 'none';
+        document.getElementById('reg-submit-btn').textContent = s1 ? 'التالي' : 'إنشاء الحساب';
+      }
+    }
+
+    function handleAuthSubmit(e, mode) {
+      e.preventDefault();
+      if (mode === 'register' && currentRegStep === 1) {
+        setRegStep(2);
+        return;
+      }
+      closeAuthModal();
+      alert(mode === 'login' ? 'تم تسجيل الدخول بنجاح!' : 'تم إنشاء الحساب بنجاح!');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAuthModal();
+    });
+  </script>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--  FOOTER                                        -->
+  <!-- ══════════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="ft-main">
+      <div class="ft-grid">
+
+        <!-- Brand -->
+        <div>
+          <img class="ft-logo" src="src/imports/2222222222222222.png" alt="معهد لسان الشرق للغة الصينية"
+            onerror="this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\'font-family:Noto Sans SC,sans-serif;font-size:2rem;font-weight:700;color:#e5c999;margin-bottom:1rem;\'>汉语</div>');" />
+          <p class="ft-desc">
+            معهد لسان الشرق للغة الصينية — المنصة التعليمية السعودية الأولى المتخصصة في تعليم اللغة الصينية. نحن ملتزمون
+            بتقديم أفضل تجربة تعليمية للمتدربين.
+          </p>
+          <div class="ft-socials">
+            <!-- Twitter/X -->
+            <button class="ft-social-btn" aria-label="Twitter">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+              </svg>
+            </button>
+            <!-- Facebook -->
+            <button class="ft-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </button>
+            <!-- Instagram -->
+            <button class="ft-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </button>
+            <!-- YouTube -->
+            <button class="ft-social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                <polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick links col 1 -->
+        <div>
+          <h4 class="ft-col-title">روابط سريعة</h4>
+          <div class="ft-links">
+            <button class="ft-link" onclick="navTo(null,'hero')">الرئيسية</button>
+            <button class="ft-link" onclick="navTo(null,'courses')">الدورات</button>
+            <button class="ft-link" onclick="navTo(null,'instructors')">المدربون</button>
+            <button class="ft-link">المكتبة</button>
+            <button class="ft-link" onclick="navTo(null,'blog')">المدونة</button>
+          </div>
+        </div>
+
+        <!-- Quick links col 2 -->
+        <div>
+          <h4 class="ft-col-title" style="color:transparent;">تكملة</h4>
+          <div class="ft-links">
+            <button class="ft-link">عن الصين</button>
+            <button class="ft-link" onclick="navTo(null,'about')">من نحن</button>
+            <button class="ft-link" onclick="navTo(null,'cta')">تواصل معنا</button>
+            <button class="ft-link">الشروط والأحكام</button>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="ft-col-title">تواصل معنا</h4>
+          <div class="ft-contact">
+            <div class="ft-contact-item">
+              <svg class="ft-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z" />
+              </svg>
+              <span dir="ltr">+966 11 XXX XXXX</span>
+            </div>
+            <div class="ft-contact-item">
+              <svg class="ft-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>info@lisanal-sharq.sa</span>
+            </div>
+            <div class="ft-contact-item">
+              <svg class="ft-contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>الرياض، المملكة العربية السعودية</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="ft-bottom">
+      <div class="ft-bottom-inner">
+        <span>© 2025 معهد لسان الشرق للغة الصينية. جميع الحقوق محفوظة</span>
+        <span class="font-cn" style="color:rgba(229,201,153,0.3);">东方语中文学院 ®</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

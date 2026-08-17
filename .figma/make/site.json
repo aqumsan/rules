@@ -1,0 +1,10 @@
+{
+  "description": "This platform offers comprehensive Chinese language courses tailored for Saudi learners, featuring user-friendly account management, progress tracking, and certification.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

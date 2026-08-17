@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Cairo', sans-serif;
+  --color-gold: #e5c999;
+  --color-gold-light: #f0dab0;
+  --color-gold-dark: #c9a96e;
+  --color-crimson: #700000;
+  --color-crimson-dark: #4a0000;
+  --color-crimson-medium: #5a0000;
+  --color-charcoal: #161616;
+  --color-off-white: #f8f4ed;
+  --color-blue: #1e4d7b;   /* ⬅️ جديد — اللمسة الزرقاء الوحيدة بالموقع */
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: #700000;
+  color: #ffffff;
+  direction: rtl;
+}
+
+body.lang-en,
+body.lang-zh {
+  direction: ltr;
+}
+
+.font-chinese {
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #4a0000;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5c999;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a96e;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+.animate-float      { animation: float 3s ease-in-out infinite; }
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #e5c999 0%, #f0dab0 50%, #c9a96e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Chinese pattern background — now crimson-based */
+.bg-seigaiha {
+  background-color: #700000;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(112, 0, 0, 0.88),
+      rgba(74, 10, 10, 0.92)
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23e5c999' stroke-width='1.2' stroke-opacity='0.18'%3E%3Cpath d='M0 60a30 30 0 0 1 60 0'/%3E%3Cpath d='M15 60a15 15 0 0 1 30 0'/%3E%3Cpath d='M60 60a30 30 0 0 1 60 0'/%3E%3Cpath d='M75 60a15 15 0 0 1 30 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 60px;
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(229,201,153,0.12);
+}
+
+/* Gold border on hover */
+.border-gold-hover {
+  border: 1px solid rgba(229,201,153,0.15);
+  transition: border-color 0.3s ease;
+}
+.border-gold-hover:hover {
+  border-color: rgba(229,201,153,0.55);
+}
+
+/* Hero gradient overlay */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(60,0,0,0.92)  0%,
+    rgba(80,0,0,0.75)  50%,
+    rgba(112,0,0,0.45) 100%
+  );
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229,201,153,0.4), transparent);
+}
+
+/* Glass morphism card */
+.glass-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 201, 153, 0.4);
+}
+
+/* Input styles */
+.input-field {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(229,201,153,0.25);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  width: 100%;
+  font-family: 'Cairo', sans-serif;
+  transition: border-color 0.3s, background 0.3s;
+}
+.input-field:focus {
+  outline: none;
+  border-color: rgba(229,201,153,0.6);
+  background: rgba(0,0,0,0.35);
+}
+.input-field::placeholder { color: rgba(255,255,255,0.3); }
+
+select.input-field {
+  direction: rtl;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23e5c999' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+  padding-left: 36px;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  background: rgba(229,201,153,0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #020249, #e5c999);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Gold button (primary CTA) */
+.btn-gold {
+  background:#020249; /* linear-gradient(135deg, rgb(2, 2, 73), rgb(144, 0, 0));*/
+  color: #e5c999;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 24px rgba(229,201,153,0.35);
+}
+.btn-gold:hover {
+  box-shadow: 0 8px 32px rgba(229,201,153,0.5);
+  transform: translateY(-1px);
+}
+
+/* Outline button */
+.btn-outline {
+  /*border: 1px solid rgba(229,201,153,0.45);*/
+  color: #e5c999;
+  transition: all 0.2s ease;
+  background:#020249;
+  opacity:0.7;
+}
+.btn-outline:hover {
+  background: rgba(229,201,153,0.1);
+}
+
+/* Tab active */
+.tab-active {
+  border-bottom: 2px solid #e5c999;
+  color: #e5c999;
+}
+
+/* Star */
+.star-filled { color: #e5c999; }
+.star-empty  { color: rgba(229,201,153,0.3); }
+.border-gold-hover:hover {
+  border-color: rgba(229,201,153,0.7);   /* كان 0.55 */
+  box-shadow: 0 0 0 1px rgba(229,201,153,0.15);
+}
+/* بالـ CSS */
+@keyframes shimmer-text {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.text-gold-animated {
+  background: linear-gradient(
+    90deg,
+    #c9a96e 0%,
+    #f0dab0 30%,
+    #e5c999 50%,
+    #f0dab0 70%,
+    #c9a96e 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-text 3s linear infinite;
+}
+.card-hover:hover .instructor-photo {
+  border-color: rgba(229,201,153,0.8) !important;
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+.bg-chinese-pattern {
+    background-color: #700000;
+    background-image: 
+        /*linear-gradient(rgba(112, 0, 0, 0.92), rgba(112, 0, 0, 0.92)), */
+        url("./imports/3.jpg");
+    background-repeat: repeat;
+    background-size: 350px 350px;
+}
+
